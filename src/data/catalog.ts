@@ -7,6 +7,7 @@ import { SkillIDs } from 'src/assets/data/skill_ids';
 import { Hero, HeroClass, HeroElement } from 'src/app/models/hero';
 import { Artifact } from 'src/app/models/artifact';
 import { readPortableJson, writePortableJson } from './portableData';
+import { isElementAdvantage } from '../library/elementRelations';
 
 type TranslationPack = {
   heroes?: Record<string, string>;
@@ -124,16 +125,18 @@ export function isArtifactAllowed(artifact: Artifact, heroId: string, heroClass:
 }
 
 export function advantageousElement(attacker: HeroElement, defender: HeroElement) {
-  return counterElement(attacker) === defender;
+  return isElementAdvantage(attacker, defender);
 }
 
-export function counterElement(attacker: HeroElement) {
+export function counterElement(attacker: HeroElement, defender?: HeroElement) {
+  if (defender && advantageousElement(attacker, defender)) return defender;
   const map: Record<HeroElement, HeroElement> = {
     [HeroElement.fire]: HeroElement.earth,
     [HeroElement.ice]: HeroElement.fire,
     [HeroElement.earth]: HeroElement.ice,
     [HeroElement.dark]: HeroElement.light,
     [HeroElement.light]: HeroElement.dark,
+    [HeroElement.aether]: HeroElement.light,
   };
   return map[attacker];
 }

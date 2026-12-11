@@ -296,6 +296,7 @@ function defaultValues(side: Side, heroId: string): ProfileValues {
     targetDefenseIncrease: 0,
     targetLingeringFragranceStack: 0,
     damageReduction: 0,
+    damageLimit: 0,
     additionalDamageReduction: 0,
     damageTransfer: 0,
     penetrationResistance: 0,

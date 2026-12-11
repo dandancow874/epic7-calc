@@ -5394,5 +5394,24 @@
     "image": "/library/artifacts/covert-service.png",
     "artwork": "/library/artifact-artworks/covert-service.png",
     "publishDate": "2026-11-26 00:00:00"
+  },
+  {
+    "code": "dreamless-sleep",
+    "name": "无梦之眠",
+    "nameEn": "Dreamless Sleep",
+    "nameZht": null,
+    "description": "几年前开始在塔拉诺尔贵族间秘密流通的致命毒药。由于受害者死亡时神态安详，仿佛陷入沉眠一般，因此得名【无梦之眠】。据说伊杰拉各地的炼金术士都曾试图查明这种毒药的成分，却都以失败告终。",
+    "skillDescription": "每次造成持续伤害时，各有40(80)%的几率解除处于弱化效果状态我军人员的1个弱化效果，使自身速攻值提升15%。",
+    "rarity": 5,
+    "role": "soul_weaver",
+    "limited": false,
+    "stats": {
+      "atk": 117,
+      "hp": 988,
+      "def": 0
+    },
+    "image": "/library/artifacts/dreamless-sleep.png",
+    "artwork": "/library/artifact-artworks/dreamless-sleep.png",
+    "publishDate": "2026-12-10T09:14:21.000Z"
   }
 ]

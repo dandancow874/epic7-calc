@@ -3,6 +3,12 @@ export const latestChangedHeroIds = [
   'renoa',
   'haru',
 
+  // December 10 additions and exclusive equipment.
+  'nil',
+  'psyche',
+  'ruiza',
+  'holiday_yufine',
+
   // November 19, 2026 balance changes with confirmed data / exclusive equipment.
   'bystander_hwayoung',
   'eternal_wanderer_ludwig',

@@ -7,6 +7,9 @@ const linkedTargetFields = ['targetAttack', 'targetMaxHP', 'targetCurrentHP', 't
 
 export function mergeCalculatorValues(attacker: ProfileValues, defender: ProfileValues, useDefenderPreset: boolean, defenderHeroId = '') {
   const merged = { ...defender, ...attacker };
+  merged.targetPoisonMistStack = defenderHeroId === 'nil' ? 0 : Number(defender.targetPoisonMistStack || 0);
+  merged.damageLimit = Number(defender.damageLimit || 0);
+  merged.targetDamageLimitMaxHP = defenderBattleMaxHP(defender, defenderHeroId);
   merged.targetIgnoresDefenseUpDown = Boolean(Heroes[defenderHeroId]?.ignoresDefenseUpDown);
   if (useDefenderPreset) {
     for (const field of linkedTargetFields) {

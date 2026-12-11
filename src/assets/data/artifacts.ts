@@ -7,6 +7,8 @@ import { ArtifactDamageType } from "src/app/models/artifact"
 
 //TODO: add ftene artifact
 export const Artifacts: Record<string, Artifact> = {
+  // Dispel and CR only: intentionally no direct or additional damage boost.
+  dreamless_sleep: new Artifact({ id: 'dreamless_sleep', exclusive: HeroClass.soul_weaver }),
   noProc: new Artifact({}),
   three_f: new Artifact({
     id: 'three_f',

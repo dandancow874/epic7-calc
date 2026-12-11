@@ -1,5 +1,7 @@
 {
   "heroes": {
+    "psyche": ["赛姬", "賽姬", "以太"],
+    "nil": ["倪尔", "倪爾", "毒奶", "毒王"],
     "bunny_girl_maid_cecilia": ["兔女郎女仆赛西莉亚", "女仆龙", "木女仆", "木暗龙"],
     "pre_balance": [
       "以前的版本"
@@ -1309,6 +1311,7 @@
     ]
   },
   "artifacts": {
+    "dreamless_sleep": ["无梦之眠", "无梦之痕", "無夢之眠"],
     "covert_service": ["隐秘服务"],
     "a_symbol_of_unity": [
       "团结的象征"

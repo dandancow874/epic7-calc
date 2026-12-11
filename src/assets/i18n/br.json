@@ -1,5 +1,7 @@
 {
   "heroes": {
+    "nil": "Nil",
+    "psyche": "Psyche",
     "bunny_girl_maid_cecilia": "Bunny Girl Maid Cecilia",
       "haru": "Haru",
       "renoa": "Renoa",
@@ -346,6 +348,7 @@
     "specter_tenebria": "stene"
   },
   "artifacts": {
+    "dreamless_sleep": "Dreamless Sleep",
     "covert_service": "Covert Service",
     "noProc": "Sem Artefato",
     "a_little_queens_crown": "A Coroa da Pequena Rainha",
@@ -597,6 +600,8 @@
     "with_more": "Com mais"
   },
   "skills": {
+    "psycheTranscendentS2": "S2 (Transcendent)",
+    "psycheTranscendentS1": "S1 (Transcendent)",
       "haruPowerfulStrike": "Powerful Strike",
       "renoaBlackThorn": "Black Thorn",
       "renoaSoulBullet": "Soul Bullet",

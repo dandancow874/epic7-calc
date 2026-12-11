@@ -3,6 +3,8 @@ export function calculatorSpecialFieldLabel(
   field: string,
   value: unknown,
 ): string | undefined {
+  if (heroId === 'nil' && field === 'nilPassiveStack') return '被动叠层（最多20层）';
+  if (heroId === 'nil' && field === 'nilPassiveEnhance') return 'S2强化等级（每层250～350攻击）';
   if (heroId === 'bunny_girl_maid_cecilia' && field === 'casterFightingSpirit') {
     const spirit = Math.min(100, Math.max(0, Number(value) || 0));
     return `消耗斗志（S3额外伤害：${trimPercent(20 + spirit * 0.5)}%自身最大生命）`;

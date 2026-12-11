@@ -1,5 +1,7 @@
 {
     "heroes": {
+    "nil": "倪尔",
+    "psyche": "赛姬",
     "bunny_girl_maid_cecilia": "兔女郎女仆赛西莉亚",
       "bunny_girl_great_detective_moro": "兔女郎名侦探茉萝",
       "bunny_girl_mafia_yufine": "兔女郎黑手党优芬妮",
@@ -407,6 +409,7 @@
         "ae_winter": "aewinter"
     },
     "artifacts": {
+    "dreamless_sleep": "无梦之眠",
     "covert_service": "隐秘服务",
       "flame_dragons_jewel": "火龙宝石",
         "pre_balance": "以前的版本",
@@ -538,7 +541,8 @@
         "casterAboveHalfHP": "施法者高于HP",
         "casterAttackedStack": "施法者攻击堆栈",
         "casterBelow30PercentHP": "施法者低于30％HP",
-        "casterBuffed": "施法者有爱好者",
+        "casterBuffed": "自身有强化效果",
+        "targetIsHighestDefense": "目标为敌方防御最高者",
         "casterCurrentHP": "Caster目前的HP",
         "casterCurrentHPPercent": "Caster的当前HP％",
         "casterDebuffed": "Caster有贬义",
@@ -780,6 +784,8 @@
         "with_more": "更多的"
     },
     "skills": {
+    "psycheTranscendentS2": "S2（超越者）",
+    "psycheTranscendentS1": "S1（超越者）",
       "bunny_girl_mafia_yufine_settlement": "决算",
       "meiLinS2Passion2": "S2(热情2)",
       "meiLinS2Passion1": "S2(热情1)",
@@ -878,7 +884,7 @@
             "attackPercent": "{v}% 攻击",
             "caster_defense": "{v}% 自身防御力",
             "caster_has_blood_aura": "卡斯特有血液：{v}",
-            "caster_has_buff": "施法者有爱好者：{v}",
+            "caster_has_buff": "自身有强化效果：{v}",
             "caster_has_bzzt": "Caster有BZZT!：{v}",
             "caster_hp_pc_over_hp_threshold": "{v}% 自身生命值百分比[高于阈值]",
             "caster_hp_pc_under_hp_threshold": "{v}% 自身生命值百分比[低于阈值]",

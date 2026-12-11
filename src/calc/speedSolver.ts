@@ -1,6 +1,7 @@
 export type AllySpeedInput = {
   speed: number;
   cr: number;
+  openingCr?: number;
 };
 
 export type EnemySpeedInput = {
@@ -65,8 +66,7 @@ function buildTimelineSamples(allies: AllySpeedInput[], anchor: AllySpeedInput, 
 
   for (let anchorCr = anchorMinCr; anchorCr <= anchorMaxCr + 1e-9; anchorCr += SAMPLE_STEP) {
     for (let r1 = RANDOM_CR_MIN; r1 <= RANDOM_CR_MAX + 1e-9; r1 += SAMPLE_STEP) {
-      if (anchorCr < r1) continue;
-      const time = (anchorCr - r1) / anchor.speed;
+      const time = (anchorCr - r1 - (anchor.openingCr ?? 0)) / anchor.speed;
       if (time <= 0) continue;
       let weight = SAMPLE_STEP * SAMPLE_STEP;
 
@@ -74,8 +74,8 @@ function buildTimelineSamples(allies: AllySpeedInput[], anchor: AllySpeedInput, 
         if (ally === anchor) continue;
         if (!ally.speed || !Number.isFinite(ally.cr)) continue;
         const [minCr, maxCr] = displayRange(ally.cr, options.displayTolerance);
-        const requiredRandomMin = minCr - ally.speed * time;
-        const requiredRandomMax = maxCr - ally.speed * time;
+        const requiredRandomMin = minCr - (ally.openingCr ?? 0) - ally.speed * time;
+        const requiredRandomMax = maxCr - (ally.openingCr ?? 0) - ally.speed * time;
         const overlap = overlapLength(requiredRandomMin, requiredRandomMax, RANDOM_CR_MIN, RANDOM_CR_MAX);
         if (overlap <= 0) {
           weight = 0;

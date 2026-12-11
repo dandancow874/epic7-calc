@@ -5693,7 +5693,33 @@
         "remarks": null
       }
     ],
-    "exclusives": [],
+    "exclusives": [
+      {
+        "id": "ruiza-exclusive-2026-12-10",
+        "name": "星辰使命",
+        "description": "",
+        "iconKey": "/library/exclusives/ruiza-exclusive.png",
+        "mainStat": {
+          "type": "speed",
+          "min": 6,
+          "max": 10
+        },
+        "skillOptions": [
+          {
+            "skillNumber": 2,
+            "description": "使用引离战术时，速攻值追加减少5%。"
+          },
+          {
+            "skillNumber": 2,
+            "description": "使用引离战术时，使自身在2回合内产生等级等比的防护罩。"
+          },
+          {
+            "skillNumber": 3,
+            "description": "使用轰击破坏时，在2回合内造成速度降低。（比裂伤优先发生）"
+          }
+        ]
+      }
+    ],
     "tags": [],
     "dataStatus": "complete"
   },
@@ -41266,7 +41292,33 @@
         "remarks": null
       }
     ],
-    "exclusives": [],
+    "exclusives": [
+      {
+        "id": "holiday-yufine-exclusive-2026-12-10",
+        "name": "甜甜圈造型游泳圈",
+        "description": "",
+        "iconKey": "/library/exclusives/holiday-yufine-exclusive.png",
+        "mainStat": {
+          "type": "speed",
+          "min": 6,
+          "max": 10
+        },
+        "skillOptions": [
+          {
+            "skillNumber": 2,
+            "description": "因要不要一起吃呀？效果增加的回避增加15%。"
+          },
+          {
+            "skillNumber": 3,
+            "description": "使用优芬妮☆特制时，使全体我军在2回合内获得免疫效果。"
+          },
+          {
+            "skillNumber": 3,
+            "description": "使用优芬妮☆特制时，使速攻值追加增加5%。"
+          }
+        ]
+      }
+    ],
     "tags": [],
     "dataStatus": "complete"
   },
@@ -112649,6 +112701,622 @@
         "public_effect_max": 0.12,
         "public_effect": 0.12,
         "public_slot": "1234"
+      }
+    ],
+    "exclusives": [],
+    "tags": [],
+    "dataStatus": "complete"
+  },
+  {
+    "code": "psyche",
+    "gameId": "c2188",
+    "name": "赛姬",
+    "nameEn": "Psyche",
+    "nameZht": null,
+    "nicknames": [],
+    "attribute": "aether",
+    "role": "knight",
+    "rarity": 5,
+    "zodiac": "crab",
+    "publishDate": "2026-12-10",
+    "descriptionLine": "被命运与诅咒枷锁束缚，\n拥有扭曲神格的人造神",
+    "story": "魔神战争结束之后，塔拉诺尔陷入混乱，旁系王族赛姬如彗星般从天而降。她与黑暗圣杯教团共同设立了救恤院救助战争难民，并在一众贵族的全力支持下成为了新的王位继承人。",
+    "profile": {
+      "hobby": "观察弗里德里希",
+      "likes": "弗里德里希、香薰蜡烛、红茶",
+      "dislikes": "凯隆、倪尔、怜悯的目光",
+      "motto": "金钱买不到幸福。",
+      "specialty": "战略投资、情报收集",
+      "voiceCv": {
+        "en": "CV: AmaLee",
+        "ja": "CV: 大西沙織",
+        "kr": "CV: 김율",
+        "zhs": "CV: 萧清源"
+      }
+    },
+    "baseStats": {
+      "atk": 794,
+      "hp": 7332,
+      "def": 767,
+      "spd": 95,
+      "chc": 0.15,
+      "chd": 1.5,
+      "eff": 0,
+      "efr": 0
+    },
+    "artwork": "/library/heroes/psyche.webp",
+    "avatar": "/library/heroes/psyche-avatar.png",
+    "skills": [
+      {
+        "id": "sk_c2188_1",
+        "name": "破灭之光",
+        "description": "（赛姬）攻击全体敌人。无论是否命中，都会造成额外伤害和最多10%的伤口效果。根据自身防御力等比提升伤害量和额外伤害。\n（超越者）攻击全体敌人，造成最多10%的伤口效果，使自身速攻值提升20%。根据自身防御力等比提升伤害量。",
+        "icon": "/library/heroes/psyche-sk_c2188_1.png",
+        "cooldown": "",
+        "soulGain": 1,
+        "pointType": "mp",
+        "pointRequire": 0,
+        "soulBurn": null,
+        "isAoe": true,
+        "dealsDamage": true,
+        "enhancements": [
+          {
+            "level": 1,
+            "text": "伤害量提升5%"
+          },
+          {
+            "level": 2,
+            "text": "伤害量提升5%"
+          },
+          {
+            "level": 3,
+            "text": "伤害量提升5%"
+          },
+          {
+            "level": 4,
+            "text": "+1点灵魂"
+          },
+          {
+            "level": 5,
+            "text": "伤害量提升5%"
+          },
+          {
+            "level": 6,
+            "text": "伤害量提升5%"
+          },
+          {
+            "level": 7,
+            "text": "伤害量提升5%"
+          },
+          {
+            "level": 8,
+            "text": "伤害量提升10%"
+          }
+        ],
+        "multipliers": [
+          {
+            "id": "skill_multiplier",
+            "name": "技能倍率",
+            "items": [
+              {
+                "key": "att_rate",
+                "label": "基础倍率(Attack Rate)",
+                "value": "0.6",
+                "displayValue": "0.6"
+              },
+              {
+                "key": "pow",
+                "label": "修正倍率(Pow)",
+                "value": "1",
+                "displayValue": "1"
+              },
+              {
+                "key": "BF_BONUSATT_UP_STATUS_ADD_def_rate",
+                "label": "伤害加成",
+                "value": "80.0% 自身 防御力",
+                "displayValue": "80.0% 自身 防御力"
+              },
+              {
+                "key": "HPDOWN_CASTER_DEF_value",
+                "label": "额外伤害（独立结算，70%穿透，未命中也触发）",
+                "value": "150.0% 自身 防御力",
+                "displayValue": "150.0% 自身 防御力"
+              }
+            ]
+          },
+          {
+            "id": "multiplier_终焉之光",
+            "name": "终焉之光倍率",
+            "items": [
+              {
+                "key": "att_rate",
+                "label": "基础倍率(Attack Rate)",
+                "value": "1.2",
+                "displayValue": "1.2"
+              },
+              {
+                "key": "pow",
+                "label": "修正倍率(Pow)",
+                "value": "1",
+                "displayValue": "1"
+              },
+              {
+                "key": "BF_BONUSATT_UP_STATUS_ADD_def_rate",
+                "label": "伤害加成",
+                "value": "130.0% 自身 防御力",
+                "displayValue": "130.0% 自身 防御力"
+              }
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "id": "dhp",
+            "name": "伤口",
+            "type": "common",
+            "description": "根据伤害量等比累积降低最大生命值。只适用于英雄，最多可累积至50%。不受命中及效果抗性的影响。",
+            "icon": null
+          }
+        ],
+        "pointGain": 10
+      },
+      {
+        "id": "sk_c2188_2",
+        "name": "神之眼",
+        "description": "（赛姬）使所有英雄的速攻值提升效果降低100%。\n将战斗中产生的所有灵魂转换为魔力。\n有人回合结束时，若魔力达到上限，则解除自身的所有弱化效果，获得额外回合。\n（超越者）攻击全体敌人，将部分伤害量作为生命值恢复，使自身在2回合内获得速度大幅提升效果。对目标造成70%的防御力穿透。根据自身防御力等比提升伤害量。",
+        "icon": "/library/heroes/psyche-sk_c2188_2.png",
+        "cooldown": "冷却时间3回合",
+        "soulGain": 0,
+        "pointType": "mp",
+        "pointRequire": 0,
+        "soulBurn": {
+          "cost": 10,
+          "description": "攻击的命中提升50%。"
+        },
+        "isAoe": true,
+        "dealsDamage": false,
+        "enhancements": [],
+        "multipliers": [
+          {
+            "id": "multiplier_transcendent_s2",
+            "name": "超越者S2倍率",
+            "items": [
+              {
+                "key": "att_rate",
+                "label": "基础倍率(Attack Rate)",
+                "value": "1.5",
+                "displayValue": "1.5"
+              },
+              {
+                "key": "pow",
+                "label": "修正倍率(Pow)",
+                "value": "1",
+                "displayValue": "1"
+              },
+              {
+                "key": "def_pen",
+                "label": "防御穿透",
+                "value": "70.0%",
+                "displayValue": "70.0%"
+              },
+              {
+                "key": "BF_BONUSATT_UP_STATUS_ADD_def_rate",
+                "label": "伤害加成",
+                "value": "185.0% 自身 防御力",
+                "displayValue": "185.0% 自身 防御力"
+              },
+              {
+                "key": "HPUP_DAMAGE_value",
+                "label": "生命恢复",
+                "value": "30.0% 伤害量",
+                "displayValue": "30.0% 伤害量"
+              }
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "id": "add_turn",
+            "name": "额外回合",
+            "type": "common",
+            "description": "令目标可以再行动一次。",
+            "icon": null
+          },
+          {
+            "id": "134",
+            "name": "速度大幅提升",
+            "type": "buff",
+            "description": "速度提升45%。",
+            "icon": "/library/effects/stic_speed_up2.webp"
+          },
+          {
+            "id": "pierce",
+            "name": "穿透",
+            "type": "common",
+            "description": "无视防御力造成伤害。",
+            "icon": null
+          }
+        ],
+        "pointGain": 0
+      },
+      {
+        "id": "sk_c2188_3",
+        "name": "末日之时",
+        "description": "解除全体敌人的所有强化效果后，有60(100)%的几率在2回合内造成命中降低、在1回合内造成挑衅。无视效果抗性。使自身恢复所有生命值，在4回合内获得超越者效果。",
+        "icon": "/library/heroes/psyche-sk_c2188_3.png",
+        "cooldown": "",
+        "soulGain": 5,
+        "pointType": "mp",
+        "pointRequire": 60,
+        "soulBurn": null,
+        "isAoe": true,
+        "dealsDamage": false,
+        "enhancements": [
+          {
+            "level": 1,
+            "text": "效果发生率提升5%"
+          },
+          {
+            "level": 2,
+            "text": "效果发生率提升5%"
+          },
+          {
+            "level": 3,
+            "text": "效果发生率提升5%"
+          },
+          {
+            "level": 4,
+            "text": "效果发生率提升5%"
+          },
+          {
+            "level": 5,
+            "text": "效果发生率提升5%"
+          },
+          {
+            "level": 6,
+            "text": "效果发生率提升5%"
+          },
+          {
+            "level": 7,
+            "text": "效果发生率提升10%"
+          }
+        ],
+        "multipliers": [
+          {
+            "id": "skill_multiplier",
+            "name": "技能倍率",
+            "items": [
+              {
+                "key": "HPUP_CASTER_MAXHP_value",
+                "label": "生命恢复",
+                "value": "100.0% 自身 最大生命值",
+                "displayValue": "100.0% 自身 最大生命值"
+              }
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "id": "208",
+            "name": "命中降低",
+            "type": "debuff",
+            "description": "命中降低50%。",
+            "icon": "/library/effects/stic_blind.webp"
+          },
+          {
+            "id": "212",
+            "name": "挑衅",
+            "type": "debuff",
+            "description": "回合开始时，被迫对施展挑衅的目标使用基本技能。",
+            "icon": "/library/effects/stic_provoke.webp"
+          },
+          {
+            "id": "1449",
+            "name": "超越者（固有效果）",
+            "type": "buff",
+            "description": "暴击率、暴击伤害提升至最高。受到攻击时反击。",
+            "icon": null
+          }
+        ],
+        "pointGain": 0
+      }
+    ],
+    "devotion": [
+      {
+        "self_type": "res",
+        "self_effect_max": 0.27,
+        "self_effect": 0.27,
+        "public_type": "res",
+        "public_effect_max": 0.15,
+        "public_effect": 0.15,
+        "public_slot": "1234"
+      }
+    ],
+    "exclusives": [],
+    "tags": [],
+    "dataStatus": "complete"
+  },
+  {
+    "code": "nil",
+    "gameId": "c1189",
+    "name": "倪尔",
+    "nameEn": "Nil",
+    "nameZht": null,
+    "nicknames": [],
+    "attribute": "wind",
+    "role": "soul_weaver",
+    "rarity": 5,
+    "zodiac": "crab",
+    "publishDate": "2026-12-17",
+    "descriptionLine": "以少女姿态重生的\n剧毒之王",
+    "story": "以少女姿态重生的倪尔伽。虽然失去了那伽强韧的肉体，但这具身体中蕴含的毒性却愈发强劲。据泰妮布里雅所说，她的言行相较过去似乎多了几分智慧。",
+    "profile": {
+      "hobby": "让对方放松警惕后吃掉、听人阿谀奉承、嘲弄他人",
+      "likes": "甜点、我的部下、可以欺负的弱者",
+      "dislikes": "蔬菜、白矾、妖精",
+      "motto": "存活下来的才是强者。",
+      "specialty": "演技、毒舌、暴行",
+      "voiceCv": {
+        "en": "VA: Christina Assaf",
+        "ja": "CV: 富田美憂",
+        "kr": "CV: 김진아",
+        "zhs": "CV: 木雅瑞林"
+      }
+    },
+    "baseStats": {
+      "atk": 621,
+      "hp": 6034,
+      "def": 775,
+      "spd": 100,
+      "chc": 0.15,
+      "chd": 1.5,
+      "eff": 0,
+      "efr": 0
+    },
+    "artwork": "/library/heroes/nil.webp",
+    "avatar": "/library/heroes/nil-avatar.png",
+    "skills": [
+      {
+        "id": "sk_c1189_1",
+        "name": "剧毒液滴",
+        "description": "释放毒素攻击敌人，在1回合内造成剧毒效果。对目标造成防御力穿透，不会触发暴击、强击。",
+        "icon": "/library/heroes/nil-sk_c1189_1.png",
+        "cooldown": "",
+        "soulGain": 1,
+        "pointType": null,
+        "pointRequire": 0,
+        "soulBurn": {
+          "cost": 10,
+          "description": "攻击全体敌人。此攻击不会触发夹攻。"
+        },
+        "isAoe": false,
+        "dealsDamage": true,
+        "enhancements": [
+          {
+            "level": 1,
+            "text": "伤害量提升5%"
+          },
+          {
+            "level": 2,
+            "text": "伤害量提升5%"
+          },
+          {
+            "level": 3,
+            "text": "伤害量提升5%"
+          },
+          {
+            "level": 4,
+            "text": "伤害量提升5%"
+          },
+          {
+            "level": 5,
+            "text": "伤害量提升10%"
+          }
+        ],
+        "multipliers": [
+          {
+            "id": "skill_multiplier",
+            "name": "技能倍率",
+            "items": [
+              {
+                "key": "att_rate",
+                "label": "基础倍率(Attack Rate)",
+                "value": "0.65",
+                "displayValue": "0.65"
+              },
+              {
+                "key": "pow",
+                "label": "修正倍率(Pow)",
+                "value": "1",
+                "displayValue": "1"
+              },
+              {
+                "key": "def_pen",
+                "label": "防御穿透",
+                "value": "100%",
+                "displayValue": "100%"
+              }
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "id": "236",
+            "name": "剧毒",
+            "type": "debuff",
+            "description": "回合开始时，受到最大生命值10%的伤害和伤口效果。剧毒效果只适用于英雄。",
+            "icon": "/library/effects/stic_venom.webp"
+          },
+          {
+            "id": "pierce",
+            "name": "穿透",
+            "type": "common",
+            "description": "无视防御力造成伤害。",
+            "icon": null
+          }
+        ],
+        "pointGain": 0
+      },
+      {
+        "id": "sk_c1189_2",
+        "name": "诅咒毒雾",
+        "description": "战斗中，除自身外的所有英雄持续处于毒雾状态。\n若有人因毒雾效果攻击力降低，则自身固定攻击力提升250（满强化350），最多可叠加20次。",
+        "icon": "/library/heroes/nil-sk_c1189_2.png",
+        "cooldown": "",
+        "soulGain": 0,
+        "pointType": null,
+        "pointRequire": 0,
+        "soulBurn": null,
+        "isAoe": false,
+        "dealsDamage": false,
+        "enhancements": [
+          {
+            "level": 1,
+            "text": "攻击力提升10"
+          },
+          {
+            "level": 2,
+            "text": "攻击力提升10"
+          },
+          {
+            "level": 3,
+            "text": "攻击力提升20"
+          },
+          {
+            "level": 4,
+            "text": "攻击力提升20"
+          },
+          {
+            "level": 5,
+            "text": "攻击力提升40"
+          }
+        ],
+        "multipliers": [
+          {
+            "id": "passive_attack_gain",
+            "name": "被动固定攻击增加",
+            "items": [
+              {
+                "key": "flat_attack_per_stack",
+                "label": "每层固定攻击",
+                "value": "250(350)",
+                "displayValue": "250（满强化350），最多20层；满强化最高+7000攻击"
+              },
+              {
+                "key": "poison_mist",
+                "label": "毒雾（固有效果）",
+                "value": "10%",
+                "displayValue": "回合开始时受到最大生命5%的伤害；每层攻击力降低10%，最多4层（40%）"
+              }
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "id": "1448",
+            "name": "毒雾（固有效果）",
+            "type": "debuff",
+            "description": "回合开始时，受到最大生命值5%的伤害，攻击力降低10%。攻击力降低效果最多可叠加4次。",
+            "icon": null
+          }
+        ],
+        "pointGain": 0
+      },
+      {
+        "id": "sk_c1189_3",
+        "name": "毒液浪潮",
+        "description": "使自身在3回合内获得效果命中提升效果后，用毒液浪潮攻击全体敌人，解除2个强化效果，在2回合内造成恐惧效果。对目标造成防御力穿透，不会触发暴击、强击。使自身速攻值提升50%。",
+        "icon": "/library/heroes/nil-sk_c1189_3.png",
+        "cooldown": "冷却时间5(4)回合",
+        "soulGain": 3,
+        "pointType": null,
+        "pointRequire": 0,
+        "soulBurn": null,
+        "isAoe": true,
+        "dealsDamage": true,
+        "enhancements": [
+          {
+            "level": 1,
+            "text": "伤害量提升5%"
+          },
+          {
+            "level": 2,
+            "text": "伤害量提升5%"
+          },
+          {
+            "level": 3,
+            "text": "冷却时间减少1回合"
+          },
+          {
+            "level": 4,
+            "text": "伤害量提升10%"
+          },
+          {
+            "level": 5,
+            "text": "伤害量提升10%"
+          }
+        ],
+        "multipliers": [
+          {
+            "id": "skill_multiplier",
+            "name": "技能倍率",
+            "items": [
+              {
+                "key": "att_rate",
+                "label": "基础倍率(Attack Rate)",
+                "value": "1",
+                "displayValue": "1"
+              },
+              {
+                "key": "pow",
+                "label": "修正倍率(Pow)",
+                "value": "1",
+                "displayValue": "1"
+              },
+              {
+                "key": "def_pen",
+                "label": "防御穿透",
+                "value": "100%",
+                "displayValue": "100%"
+              }
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "id": "138",
+            "name": "效果命中提升",
+            "type": "buff",
+            "description": "效果命中提升50%。",
+            "icon": "/library/effects/stic_acc_up.webp"
+          },
+          {
+            "id": "243",
+            "name": "恐惧",
+            "type": "debuff",
+            "description": "在持续回合内无法行动。回合开始时，有40%的几率解除。",
+            "icon": "/library/effects/stic_fear.webp"
+          },
+          {
+            "id": "pierce",
+            "name": "穿透",
+            "type": "common",
+            "description": "无视防御力造成伤害。",
+            "icon": null
+          }
+        ],
+        "pointGain": 0
+      }
+    ],
+    "devotion": [
+      {
+        "self_type": "max_hp_rate",
+        "self_effect_max": 0.21,
+        "self_effect": 0.21,
+        "public_type": "res",
+        "public_effect_max": 0.18,
+        "public_effect": 0.18,
+        "public_slot": "12"
       }
     ],
     "exclusives": [],

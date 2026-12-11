@@ -6,6 +6,10 @@ import { Artifact, ArtifactDamageType } from './artifact';
 // The | null here is to suppress a warning when using ?. in the html to check for a value in FormDefaults
 // TODO: this should probably be moved out of here since it's just a large amount data
 export const FormDefaults: Record<string, {max?: number, min?: number, defaultValue?: number, default?: boolean, step?: number, hint?: string, icon?: string, svgIcon?: boolean} | null> = {
+    nilPassiveStack: { min: 0, max: 20, defaultValue: 0, step: 1 },
+    nilPassiveEnhance: { min: 0, max: 5, defaultValue: 5, step: 1 },
+    casterPoisonMistStack: { min: 0, max: 4, defaultValue: 0, step: 1, icon: 'debuffs/attack-debuff.png' },
+    targetPoisonMistStack: { min: 0, max: 4, defaultValue: 0, step: 1, icon: 'debuffs/attack-debuff.png' },
     attack: {
         max: 10000,
         min: 200,
@@ -640,6 +644,10 @@ export const TargetAttackModifiers = [
 ]
 
 export class DamageFormData {
+    nilPassiveStack: number;
+    nilPassiveEnhance: number;
+    casterPoisonMistStack: number;
+    targetPoisonMistStack: number;
     // Make sure to periodically comment the next line to ensure functions are being passed the right params
     [key: string]: string | number | boolean | DefensePreset | ReductionPreset | undefined | ((artifact: Artifact) => number) | ((heroMultiplier: number) => number) | Record<string, number>;
     AOEStack: number;
@@ -735,6 +743,8 @@ export class DamageFormData {
     increasedCritDamage: boolean;
     criticalHitStack: number;
     damageReduction: number;
+    damageLimit: number;
+    targetDamageLimitMaxHP?: number;
     additionalDamageReduction: number;
     damageTransfer: number
     penetrationResistance: number
@@ -841,6 +851,10 @@ export class DamageFormData {
     }
 
     constructor(data: any) {
+        this.nilPassiveStack = Math.min(20, Math.max(0, Math.floor(Number(data.nilPassiveStack) || 0)));
+        this.nilPassiveEnhance = Math.min(5, Math.max(0, Math.floor(Number(data.nilPassiveEnhance ?? 5) || 0)));
+        this.casterPoisonMistStack = Math.min(4, Math.max(0, Math.floor(Number(data.casterPoisonMistStack) || 0)));
+        this.targetPoisonMistStack = Math.min(4, Math.max(0, Math.floor(Number(data.targetPoisonMistStack) || 0)));
         this.AOEStack = _.get(data, 'AOEStack', 0);
         this.artifactLevel = _.get(data, 'artifactLevel', 30);
         this.heroLevel = _.get(data, 'heroLevel', 60);
@@ -935,6 +949,8 @@ export class DamageFormData {
         this.increasedCritDamage = _.get(data, 'increasedCritDamage', false);
         this.criticalHitStack = _.get(data, 'criticalHitStack', 0)
         this.damageReduction = _.get(data, 'damageReduction', 0);
+        this.damageLimit = Math.min(100, Math.max(0, Number(_.get(data, 'damageLimit', 0))));
+        this.targetDamageLimitMaxHP = data.targetDamageLimitMaxHP;
         this.additionalDamageReduction = _.get(data, 'additionalDamageReduction', 0);
         this.damageTransfer = _.get(data, 'damageTransfer', 0);
         this.penetrationResistance = _.get(data, 'penetrationResistance', 0);
@@ -1157,6 +1173,6 @@ export class DamageFormData {
 
             targetAttackModifier += this[mod as keyof DamageFormData] ? modValue : 0.0;
         });
-        return this.targetAttack * (targetAttackModifier + this.targetAttackIncrease / 100)
+        return this.targetAttack * Math.max(0, targetAttackModifier + this.targetAttackIncrease / 100 - this.targetPoisonMistStack * 0.1)
     }
 }

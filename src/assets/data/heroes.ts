@@ -20,6 +20,56 @@ function chaosSectAxeInjuryMultiplier(inputValues: DamageFormData) {
 }
 
 export const Heroes: Record<string, Hero> = {
+  psyche: new Hero({
+    element: HeroElement.aether, class: HeroClass.knight,
+    gameID: 'c2188', baseAttack: 794, baseHP: 7332, baseDefense: 767,
+    heroSpecific: ['casterDefense'],
+    skills: {
+      s1: new Skill({
+        id: 's1', defenseScaling: true, rate: () => 0.6, pow: () => 1,
+        flat: (_sb: boolean, v: DamageFormData, a: Artifact) => v.casterFinalDefense(a) * 0.8,
+        flatTip: () => ({ caster_defense: 80 }),
+        afterMath: () => new AftermathSkill({ defensePercent: 1.5, penetrate: 0.7 }),
+        enhance: [0.05, 0.05, 0.05, 0, 0.05, 0.05, 0.05, 0.1], isAOE: () => true,
+      }),
+      s1_transcendent: new Skill({
+        id: 's1_transcendent', name: 'psycheTranscendentS1', defenseScaling: true,
+        rate: () => 1.2, pow: () => 1,
+        flat: (_sb: boolean, v: DamageFormData, a: Artifact) => v.casterFinalDefense(a) * 1.3,
+        flatTip: () => ({ caster_defense: 130 }),
+        enhanceFrom: 's1', s1Benefits: true, isAOE: () => true,
+        critDmgBoost: (_sb: boolean, v: DamageFormData) => Math.max(0, 3.5 - v.casterFinalCritDamage / 100),
+        critDmgBoostCapped: true, onlyCrit: () => true,
+      }),
+      s2_transcendent: new Skill({
+        id: 's2_transcendent', name: 'psycheTranscendentS2', defenseScaling: true,
+        rate: () => 1.5, pow: () => 1, penetrate: () => 0.7,
+        flat: (_sb: boolean, v: DamageFormData, a: Artifact) => v.casterFinalDefense(a) * 1.85,
+        flatTip: () => ({ caster_defense: 185 }), isAOE: () => true,
+        critDmgBoost: (_sb: boolean, v: DamageFormData) => Math.max(0, 3.5 - v.casterFinalCritDamage / 100),
+        critDmgBoostCapped: true, onlyCrit: () => true,
+      }),
+    },
+  }),
+  nil: new Hero({
+    element: HeroElement.earth, class: HeroClass.soul_weaver,
+    gameID: 'c1189', baseAttack: 621, baseHP: 6034, baseDefense: 775,
+    heroSpecific: ['nilPassiveStack', 'nilPassiveEnhance'],
+    // Poison Mist grants flat in-battle Attack, outside Attack Up's multiplier.
+    flatAttackIncrease: (v: DamageFormData) => v.nilPassiveStack * (250 + [0, 10, 20, 40, 60, 100][v.nilPassiveEnhance]),
+    skills: {
+      s1: new Skill({
+        id: 's1', rate: () => 0.65, pow: () => 1, penetrate: () => 1, noCrit: true,
+        enhance: [0.05, 0.05, 0.05, 0.05, 0.1], soulburn: true,
+        isSingle: (_v: DamageFormData, sb: boolean) => !sb,
+        isAOE: (_v: DamageFormData, sb: boolean) => sb,
+      }),
+      s3: new Skill({
+        id: 's3', rate: () => 1, pow: () => 1, penetrate: () => 1, noCrit: true,
+        enhance: [0.05, 0.05, 0, 0.1, 0.1], isAOE: () => true,
+      }),
+    },
+  }),
   // If a new first hero without an s3 is released, update the logic for the loading variable in damage-calculator.component.ts
   abigail: new Hero({
     element: HeroElement.fire,

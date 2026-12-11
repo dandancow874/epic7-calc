@@ -1,4 +1,6 @@
 export const SkillIDs: Record<string, Record<string, string>> = {
+    psyche: { s1: 'sk_c2188_1', s1_transcendent: 'sk_c2188_1', s2_transcendent: 'sk_c2188_2', s3: 'sk_c2188_3' },
+    nil: { s1: 'sk_c1189_1', s3: 'sk_c1189_3' },
     "bunny_girl_maid_cecilia": {
         "s1": "sk_c5002_1",
         "s2": "sk_c5002_2",

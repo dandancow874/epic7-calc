@@ -9326,6 +9326,37 @@
     }
   },
   {
+    "id": "community:psyche",
+    "heroCode": "psyche",
+    "name": "截图推荐",
+    "source": "community",
+    "sets": [
+      "set_immune",
+      "set_max_hp",
+      "set_max_hp"
+    ],
+    "artifactCode": "elbris-ritual-sword",
+    "artifactName": "Elbris Ritual Sword",
+    "targetStats": {
+      "atk": 1514,
+      "hp": 34049,
+      "def": 2167,
+      "spd": 131,
+      "chc": 15,
+      "chd": 150,
+      "eff": 0,
+      "efr": 115,
+      "gs": 395
+    },
+    "selection": {
+      "source": "User-provided screenshot, not a Fribbels aggregate",
+      "provided_at": "2026-12-11",
+      "method": "用户指定截图推荐面板，免疫2件+生命2件+生命2件，神器埃布利斯的宝剑。保留截图最终面板原值，不反推六件装备。",
+      "imprint": "截图为SSS自阵；最终面板已含刻印，不再次增加抗性。",
+      "artifact_level_note": "截图未注明强化等级，沿用预设默认+30；不额外加减神器基础面板。"
+    }
+  },
+  {
     "id": "community:purrgis",
     "heroCode": "purrgis",
     "name": "社区主流高配",

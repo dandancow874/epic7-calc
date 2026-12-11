@@ -1,5 +1,7 @@
 {
     "heroes": {
+    "nil": "倪爾",
+    "psyche": "賽姬",
     "bunny_girl_maid_cecilia": "兔女郎女僕賽西莉亞",
         "haru": "小春",
         "renoa": "蕾諾婭",
@@ -402,6 +404,7 @@
         "ae_winter": "aewinter"
     },
     "artifacts": {
+    "dreamless_sleep": "無夢之眠",
     "covert_service": "隱秘服務",
         "pre_balance": "以前的版本",
         "noProc": "無神器",
@@ -771,6 +774,8 @@
         "with_more": "更多的"
     },
     "skills": {
+    "psycheTranscendentS2": "S2（超越者）",
+    "psycheTranscendentS1": "S1（超越者）",
         "haruPowerfulStrike": "奮力一擊",
         "renoaBlackThorn": "黑夜荊棘",
         "renoaSoulBullet": "鎮魂子彈",

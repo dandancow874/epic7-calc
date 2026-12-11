@@ -1,5 +1,7 @@
 {
   "heroes": {
+    "nil": "Nil",
+    "psyche": "Psyche",
     "bunny_girl_maid_cecilia": "Bunny Girl Maid Cecilia",
     "bunny_girl_great_detective_moro": "Bunny Girl Great Detective Moro",
     "bunny_girl_mafia_yufine": "Bunny Girl Mafia Yufine",
@@ -406,6 +408,7 @@
     "zio": "Zio"
   },
   "artifacts": {
+    "dreamless_sleep": "Dreamless Sleep",
     "covert_service": "Covert Service",
     "flame_dragons_jewel": "Flame Dragon's Jewel",
     "noProc": "No Artifact Proc",
@@ -579,6 +582,8 @@
     "wanderer_silk": "ml.silk mlsilk"
   },
   "skills": {
+    "psycheTranscendentS2": "S2 (Transcendent)",
+    "psycheTranscendentS1": "S1 (Transcendent)",
     "bunny_girl_mafia_yufine_settlement": "Settlement",
     "meiLinS2Passion2": "S2(Passion 2)",
     "meiLinS2Passion1": "S2(Passion 1)",

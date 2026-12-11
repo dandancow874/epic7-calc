@@ -1,5 +1,5 @@
 export type LibraryDataStatus = 'complete' | 'summary-only';
-export type LibraryAttribute = 'fire' | 'ice' | 'wind' | 'light' | 'dark';
+export type LibraryAttribute = 'fire' | 'ice' | 'wind' | 'light' | 'dark' | 'aether';
 export type LibraryRole = 'warrior' | 'knight' | 'thief' | 'ranger' | 'mage' | 'soul_weaver' | 'common';
 export type LibraryZodiac = 'ram' | 'bull' | 'twins' | 'crab' | 'lion' | 'maiden' | 'scales' | 'scorpion' | 'archer' | 'goat' | 'waterbearer' | 'fish';
 

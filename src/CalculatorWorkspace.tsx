@@ -73,6 +73,7 @@ const numberFields = {
     ['targetDefense', '防御', 0, 5000],
     ['targetBarrier', '防护罩', 0, 100000],
     ['damageReduction', '减伤', 0, 100],
+    ['damageLimit', '限伤(%)', 0, 100],
     ['additionalDamageReduction', '额外伤害减少', 0, 100],
     ['damageTransfer', '分摊', 0, 100],
     ['penetrationResistance', '穿透抗性', 0, 100],
@@ -114,6 +115,7 @@ const extraAttackerBuffs = [
   ['casterMoraleStack', '士气', 'buffs/morale-buff.webp'],
   ['casterPilfered', '抢夺', 'debuffs/pilfer-debuff.png'],
   ['casterHasTrauma', '创伤', 'debuffs/trauma-debuff.png'],
+  ['casterPoisonMistStack', '毒雾', 'debuffs/attack-debuff.png'],
   ['rageSet', '愤怒套', 'sets/rage-set.png'],
   ['fervorSet', '全力套装', 'sets/fervor-set.png'],
   ['penetrationSet', '穿透套', 'sets/penetration-set.png'],
@@ -128,15 +130,16 @@ const stateGroups = [
   },
   {
     title: '异常 / 减益',
-    items: [...extraAttackerBuffs.slice(20, 22), ['decreasedAttack', '攻击力降低', 'debuffs/attack-debuff.png'] as const],
+    items: [...extraAttackerBuffs.slice(20, 23), ['decreasedAttack', '攻击力降低', 'debuffs/attack-debuff.png'] as const],
   },
   {
     title: '装备套装',
-    items: extraAttackerBuffs.slice(22),
+    items: extraAttackerBuffs.slice(23),
   },
 ] as const;
 
 const defenderBuffs = [
+  ['targetPoisonMistStack', '毒雾', 'debuffs/attack-debuff.png'],
   ['targetShieldSet', '守护套', 'sets/fribbels/setprotection.png'],
   ['targetHasSuperhumanization', '超人化', 'buffs/superhumanization-buff.png'],
   ['targetDefenseUp', '防守力提升', 'buffs/defense-buff.png'],
@@ -310,7 +313,12 @@ export function CalculatorWorkspace({ requestedMode = 'damage', onModeChange, ma
     }
     const preset = defaultCalculatorBuild('attacker', attackerId, calculatorBuildOptions(attackerId, buildCatalog));
     setAttackerBuildId(preset?.id || '');
-    if (!preset) return;
+    if (!preset) {
+      // A new hero may not have a community build yet. Keep manually entered
+      // gear and artifact values in the profile instead of stripping them.
+      setAttacker(current => ({ ...current, useBuildPreset: false }));
+      return;
+    }
     rememberCalculatorBuild('attacker', attackerId, preset.id);
     skipArtifactValidationRef.current = attackerId;
     setAttacker((current) => {
@@ -329,7 +337,10 @@ export function CalculatorWorkspace({ requestedMode = 'damage', onModeChange, ma
     }
     const preset = defaultCalculatorBuild('defender', defenderId, calculatorBuildOptions(defenderId, buildCatalog));
     setDefenderBuildId(preset?.id || '');
-    if (!preset) return;
+    if (!preset) {
+      setDefender(current => ({ ...current, useBuildPreset: false }));
+      return;
+    }
     rememberCalculatorBuild('defender', defenderId, preset.id);
     setDefender((current) => applyBuildToCalculator('defender', preset, buildCatalog, current).values);
   }, [defenderId, defenderProfileHeroId, buildCatalog, profilesReady, profileVersion, buildVersion, defender.useBuildPreset]);
@@ -1014,13 +1025,14 @@ function CombatPanel(props: {
       ...(props.heroId === 'bunny_girl_mafia_yufine' ? ['targetDetermination'] : []),
     ];
   const activeExtraBuffs = extraAttackerBuffs
+    .filter(([key]) => !(props.heroId === 'nil' && key === 'casterPoisonMistStack'))
     .filter(([key]) => !commonAttackerBuffs.some(([commonKey]) => commonKey === key))
     .filter(([key]) => Boolean(props.values[key]) || (key === 'casterHasIncreasePenetration' && Boolean(props.values.casterHasIncreasePenetrationGreater)))
     .filter(([key]) => !specialFields.includes(key));
   const buffs = props.side === 'attacker'
     ? [...commonAttackerBuffs, ...activeExtraBuffs]
     : [
-      ...defenderBuffs,
+      ...defenderBuffs.filter(([key]) => !(props.heroId === 'nil' && key === 'targetPoisonMistStack')),
       ...(props.heroId === 'lisette'
         ? [['targetDivinityStack', '神圣', 'buffs/divinity-buff.webp'] as const]
         : []),
@@ -1105,6 +1117,7 @@ function CombatPanel(props: {
             value={Number(props.values[key] ?? min)}
             min={min}
             max={max}
+            hint={key === 'damageLimit' ? '按防守方战斗最大生命值限制单次直伤；0为关闭。额外伤害和激爆单独结算。' : undefined}
             inputMax={key === 'targetMaxHP' ? FormDefaults.targetMaxHP?.max : undefined}
             leadingInput={key === 'targetBarrier' ? <DefenderBarrierRatio
               value={typeof props.values.targetBarrierPercent === 'number' ? props.values.targetBarrierPercent
@@ -1160,7 +1173,7 @@ function CombatPanel(props: {
             <Chip
               key={key}
               label={stackCount ? `${displayLabel} ${stackCount}` : displayLabel}
-              icon={displayIcon === 'dynamic:advantage' ? `elements/${counterElement(hero.element)}.png` : displayIcon}
+              icon={displayIcon === 'dynamic:advantage' ? `elements/${hero.element === 'aether' ? 'aether' : counterElement(hero.element)}.png` : displayIcon}
               checked={attackState === 'great' || attackState === 'normal' || penetrationGreat ? true : Boolean(props.values[key])}
               onChange={(checked) => props.onValueChange(
                 props.side,
@@ -1239,9 +1252,9 @@ function SpecialInput(props: {
   );
 }
 
-function StatField(props: { label: string; value: number; min: number; max: number; inputMax?: number; locked?: boolean; leadingInput?: React.ReactNode; onChange: (value: number) => void }) {
+function StatField(props: { label: string; value: number; min: number; max: number; inputMax?: number; locked?: boolean; leadingInput?: React.ReactNode; hint?: string; onChange: (value: number) => void }) {
   return (
-    <label className={`stat-field${props.leadingInput ? ' with-ratio' : ''}`} title={props.inputMax && props.inputMax > props.max ? '可手动输入Boss生命值；滑条保留常用范围' : undefined}>
+    <label className={`stat-field${props.leadingInput ? ' with-ratio' : ''}`} title={props.hint ?? (props.inputMax && props.inputMax > props.max ? '可手动输入Boss生命值；滑条保留常用范围' : undefined)}>
       <span>{props.label}</span>
       <input
         type="range"
@@ -1395,7 +1408,7 @@ function DamageTable(props: {
                   <td>
                     <span className="skill-cell">
                       <img src={skillIcon(props.heroId, row.skill)} onError={fallback('/assets/skills/missing.png')} alt="" />
-                      <span>{skillName(row.skill)}{row.variant ? `(${row.variant})` : ''}{row.breakdown?.additional ? (row.skill.endsWith('_soulburn') ? '（烧魂·合计）' : '（合计）') : (row.skill.endsWith('_soulburn') ? '（烧魂）' : '')}</span>
+                      <span>{skillName(row.skill)}{row.variant ? `(${row.variant})` : ''}{row.breakdown ? (row.skill.endsWith('_soulburn') ? '（烧魂·合计）' : '（合计）') : (row.skill.endsWith('_soulburn') ? '（烧魂）' : '')}</span>
                       <NumberDraftInput
                         className="level-input"
                         value={Number(props.values[levelKey] ?? max)}
@@ -1593,7 +1606,17 @@ function SpeedSolverPage() {
       <div className="speed-grid">
         <section className="speed-card">
           <div className="speed-card-head">
-            <span>我方行动条</span>
+            <div className="speed-card-title">
+              <span>我方行动条</span>
+              <label className="speed-zio-toggle">
+                <input
+                  type="checkbox"
+                  checked={allies[0]?.openingCr === 30}
+                  onChange={(event) => updateAlly(0, 'openingCr', event.target.checked ? 30 : 0)}
+                />
+                智武
+              </label>
+            </div>
             <strong>填速度就参与计算</strong>
           </div>
           <div className="speed-input-list">
@@ -2012,6 +2035,7 @@ function StateModal(props: {
       items: group.items
         .filter(([key]) => !mainAttackerBuffs.some(([commonKey]) => commonKey === key))
         .filter(([key]) => !(props.heroId === 'haru' && key === 'casterMoraleStack'))
+        .filter(([key]) => !(props.heroId === 'nil' && key === 'casterPoisonMistStack'))
         .filter(([key]) => !(props.hasAdditionalDamage && key === 'pursuitSet'))
         .filter(([key, label]) => !q || `${key} ${label} ${key === 'casterHasIncreasePenetration' ? '穿透大幅提升' : ''}`.toLowerCase().includes(q)),
     }))
@@ -2272,6 +2296,7 @@ function StackStateControl(props: {
 }
 
 function stateStackLimit(key: string) {
+  if (key === 'casterPoisonMistStack' || key === 'targetPoisonMistStack') return 4;
   if (key === 'torrentSetStack') return 3;
   if (key === 'targetLingeringFragranceStack') return 5;
   if (key === 'targetDivinityStack') return 4;

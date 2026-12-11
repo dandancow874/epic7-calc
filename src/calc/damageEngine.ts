@@ -7,6 +7,7 @@ import { Artifact, ArtifactDamageType } from 'src/app/models/artifact';
 import { DamageFormData } from 'src/app/models/forms';
 import { AftermathSkill, DoT, DoTSkill, HitType, Skill } from 'src/app/models/skill';
 import { openingAttackDefense } from '../features/calculator/openingStats';
+import { limitDirectDamage } from './limitDirectDamage';
 
 export interface DamageRow {
   skill: string;
@@ -136,7 +137,9 @@ export class DamageEngine {
         mult += stack ? modValue * (stack as number) : 0.0;
       }
     });
-    return mult + this.form.attackIncreasePercent / 100;
+    // Nil herself is excluded from her own Poison Mist field.
+    return mult + this.form.attackIncreasePercent / 100
+      - (this.heroId === 'nil' ? 0 : this.form.casterPoisonMistStack * 0.1);
   }
 
   getGlobalDamageMult(skill: Skill, soulburn: boolean): number {
@@ -269,12 +272,7 @@ export class DamageEngine {
       : Math.max(0, 1 - this.form.damageTransfer / 100);
     const additionalLabels = typeof skill.additionalDamageLabels === 'function'
       ? skill.additionalDamageLabels(soulburn) : skill.additionalDamageLabels;
-    const splitAdditional = Boolean(additionalLabels) || skill.splitAdditionalDamage;
     const fixedMultiplier = additionalDamageIncrease * additionalDamageReduction * fixedDamageTransfer;
-    const fixed = splitAdditional ? 0 : (skill.fixed(HitType.crit, this.form, this.currentArtifact, soulburn) + skill.fixed2(HitType.crit, this.form, this.currentArtifact, soulburn))
-      * additionalDamageIncrease
-      * additionalDamageReduction
-      * fixedDamageTransfer;
     const miss = 0.75 * this.offensivePower(skill, HitType.miss, soulburn, isExtra) * this.target.defensivePower(skill, this.form, this.getGlobalDefenseMult(), this.currentArtifact, soulburn, casterAttack, casterSpeed, HitType.normal);
     const hit = this.offensivePower(skill, HitType.normal, soulburn, isExtra) * this.target.defensivePower(skill, this.form, this.getGlobalDefenseMult(), this.currentArtifact, soulburn, casterAttack, casterSpeed, HitType.normal);
     const crush = 1.3 * this.offensivePower(skill, HitType.crush, soulburn, isExtra) * this.target.defensivePower(skill, this.form, this.getGlobalDefenseMult(), this.currentArtifact, soulburn, casterAttack, casterSpeed, HitType.normal);
@@ -291,11 +289,16 @@ export class DamageEngine {
     const otherCrush = this.getOtherAfterMathDamage(skill, HitType.crush, soulburn);
     const otherNormal = this.getOtherAfterMathDamage(skill, HitType.normal, soulburn);
     const otherMiss = this.getOtherAfterMathDamage(skill, HitType.miss, soulburn);
+    const directValue = (damage: number) => Math.round(limitDirectDamage(damage, {
+      maxHP: this.form.targetDamageLimitMaxHP ?? this.form.targetFinalMaxHP(),
+      percent: this.form.damageLimit,
+      transfer: fixedDamageTransfer,
+    }));
     const direct: DamageValues = {
-      crit: skill.noCrit || skill.onlyMiss ? null : Math.round(critHit * critDmg + fixed),
-      crush: skill.noCrit || skill.onlyCrit(soulburn) || skill.onlyMiss ? null : Math.round(crush + fixed),
-      normal: skill.onlyCrit(soulburn) || skill.onlyMiss ? null : Math.round(hit + fixed),
-      miss: skill.noMiss ? null : Math.round(miss + fixed),
+      crit: skill.noCrit || skill.onlyMiss ? null : directValue(critHit * critDmg),
+      crush: skill.noCrit || skill.onlyCrit(soulburn) || skill.onlyMiss ? null : directValue(crush),
+      normal: skill.onlyCrit(soulburn) || skill.onlyMiss ? null : directValue(hit),
+      miss: skill.noMiss ? null : directValue(miss),
     };
     const detonateValues: DamageValues = {
       crit: direct.crit == null ? null : Math.round(detonate),
@@ -303,11 +306,15 @@ export class DamageEngine {
       normal: direct.normal == null ? null : Math.round(detonate),
       miss: direct.miss == null ? null : Math.round(detonate),
     };
+    // Fixed additional damage has its own hit conditions and never belongs to the direct hit.
+    const unnamedFixed = (hit: HitType) => (['fixed', 'fixed2'] as const)
+      .reduce((sum, key) => sum + (additionalLabels?.[key] ? 0
+        : skill[key](hit, this.form, this.currentArtifact, soulburn) * fixedMultiplier), 0);
     const other: DamageValues = {
-      crit: direct.crit == null ? null : Math.round(otherCrit),
-      crush: direct.crush == null ? null : Math.round(otherCrush),
-      normal: direct.normal == null ? null : Math.round(otherNormal),
-      miss: direct.miss == null ? null : Math.round(otherMiss),
+      crit: direct.crit == null ? null : Math.round(otherCrit + unnamedFixed(HitType.crit)),
+      crush: direct.crush == null ? null : Math.round(otherCrush + unnamedFixed(HitType.crush)),
+      normal: direct.normal == null ? null : Math.round(otherNormal + unnamedFixed(HitType.normal)),
+      miss: direct.miss == null ? null : Math.round(otherMiss + unnamedFixed(HitType.miss)),
     };
     const additional: Array<{ label: string; values: DamageValues }> = [];
     for (const key of ['fixed', 'fixed2'] as const) {
@@ -331,8 +338,9 @@ export class DamageEngine {
       skill: (skill.name || skill.id) + (soulburn ? '_soulburn' : (isExtra ? '_extra' : (isCounter && !skill.isCounter ? '_counter' : ''))),
       skillId: skill.id,
       ...total,
-      breakdown: detonate > 0 || splitAdditional
-        ? { direct, detonate: detonateValues, other, total, ...(splitAdditional ? { additional } : {}) }
+      breakdown: detonate > 0 || additionalLabels || skill.splitAdditionalDamage
+        || Object.values(other).some(value => Number(value) > 0)
+        ? { direct, detonate: detonateValues, other, total, ...(additionalLabels ? { additional } : {}) }
         : undefined,
     };
   }

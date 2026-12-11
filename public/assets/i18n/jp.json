@@ -1,5 +1,7 @@
 {
   "heroes": {
+    "nil": "Nil",
+    "psyche": "Psyche",
     "bunny_girl_maid_cecilia": "Bunny Girl Maid Cecilia",
       "haru": "Haru",
       "renoa": "Renoa",
@@ -402,6 +404,7 @@
     "ae_winter": "aewinter"
   },
   "artifacts": {
+    "dreamless_sleep": "Dreamless Sleep",
     "covert_service": "Covert Service",
     "pre_balance": "前のバージョン",
     "noProc": "遺物効果なし",
@@ -771,6 +774,8 @@
     "with_more": "もっと"
   },
   "skills": {
+    "psycheTranscendentS2": "S2 (Transcendent)",
+    "psycheTranscendentS1": "S1 (Transcendent)",
       "haruPowerfulStrike": "Powerful Strike",
       "renoaBlackThorn": "Black Thorn",
       "renoaSoulBullet": "Soul Bullet",

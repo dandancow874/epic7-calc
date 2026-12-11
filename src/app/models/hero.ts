@@ -10,7 +10,8 @@ export enum HeroElement {
     earth = 'earth',
     ice = 'ice',
     light = 'light',
-    dark = 'dark'
+    dark = 'dark',
+    aether = 'aether'
 }
 
 export enum HeroClass {
@@ -133,7 +134,7 @@ export class Hero {
           + artifact.getAttackBoost(inputValues.artifactLevel, inputValues, skill, soulburn, hitType, isExtra);
     }
 
-    return ((atk + atkImprint) * atkMod) + this.flatAttackIncrease(inputValues, artifact);
+    return ((atk + atkImprint) * Math.max(0, atkMod)) + this.flatAttackIncrease(inputValues, artifact);
   }
 
   // Get the hero's speed if it's modified

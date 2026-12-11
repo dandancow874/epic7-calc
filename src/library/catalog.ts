@@ -5,7 +5,7 @@ export const roleLabels: Record<LibraryRole, string> = {
 };
 
 export const attributeLabels: Record<LibraryAttribute, string> = {
-  fire: '火焰', ice: '寒气', wind: '自然', light: '光明', dark: '黑暗',
+  fire: '火焰', ice: '寒气', wind: '自然', light: '光明', dark: '黑暗', aether: '以太',
 };
 
 export const roleOptions = (Object.keys(roleLabels) as LibraryRole[]).filter((role) => role !== 'common');

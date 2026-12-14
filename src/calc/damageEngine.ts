@@ -8,6 +8,7 @@ import { DamageFormData } from 'src/app/models/forms';
 import { AftermathSkill, DoT, DoTSkill, HitType, Skill } from 'src/app/models/skill';
 import { openingAttackDefense } from '../features/calculator/openingStats';
 import { limitDirectDamage } from './limitDirectDamage';
+import { fenneInjuryPercent } from '../features/calculator/fenneInjury';
 
 export interface DamageRow {
   skill: string;
@@ -86,6 +87,11 @@ export class DamageEngine {
       heroID: heroId,
       artifactLevel: values.artifactLevel ?? 30,
     });
+    if (heroId === 'fenne') {
+      const maxHP = this.form.casterFinalMaxHP(this.currentArtifact);
+      this.form.casterInjuryPercent = fenneInjuryPercent(this.form, maxHP);
+      this.form.casterInjury = maxHP * this.form.casterInjuryPercent / 100;
+    }
   }
 
   get currentHero() {

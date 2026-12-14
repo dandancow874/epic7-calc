@@ -613,6 +613,7 @@
         "casterInvincible": "施法者无敌",
         "casterMaxHP": "Caster的最大HP",
         "casterInjury": "自身受伤",
+        "casterInjuryPercent": "伤口比例（%）",
         "allyMaxHP": "盟友的最大HP",
         "casterMaxHPIncrease": "施法者的最大生命值增加",
         "casterNumberOfBuffs": "在施法者上buff",

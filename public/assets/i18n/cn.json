@@ -578,6 +578,7 @@
         "casterHasTrauma": "创伤",
         "casterHasWarGod": "施法者有战神",
         "casterInjury": "自身受伤",
+        "casterInjuryPercent": "伤口比例（%）",
         "casterInvincible": "无敌",
         "casterMaxHP": "施法者的最大生命",
         "casterMaxHPIncrease": "施法者的最大生命值增加（％）",

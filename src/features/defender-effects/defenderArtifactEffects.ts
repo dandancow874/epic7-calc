@@ -1,4 +1,6 @@
 import type { LibraryArtifact } from '../../library/types';
+import { Artifacts } from '../../assets/data/artifacts';
+import { DamageFormData } from '../../app/models/forms';
 
 export type DefenderArtifactEffects = {
   hpIncrease: number;
@@ -16,12 +18,15 @@ const emptyEffects: DefenderArtifactEffects = {
   barrierPercent: 0,
 };
 
-export function resolveDefenderArtifactEffects(artifact: LibraryArtifact | null | undefined, level = 30): DefenderArtifactEffects {
+export function resolveDefenderArtifactEffects(artifact: LibraryArtifact | null | undefined, level = 30, currentHPPercent = 100): DefenderArtifactEffects {
   if (!artifact?.skillDescription) return { ...emptyEffects };
   const text = artifact.skillDescription;
   return {
     hpIncrease: scaledPercent(text, /最大生命值提升\s*(\d+(?:\.\d+)?)(?:\((\d+(?:\.\d+)?)\))?%/, level),
-    defenseIncrease: scaledPercent(text, /防御力提升\s*(\d+(?:\.\d+)?)(?:\((\d+(?:\.\d+)?)\))?%/, level),
+    defenseIncrease: artifact.code === 'noble-oath'
+      ? Artifacts.noble_oath.value(Artifacts.noble_oath.getScale(Math.min(30, Math.max(0, level))),
+        new DamageFormData({ casterCurrentHPPercent: Math.min(100, Math.max(1, currentHPPercent)) })) * 100
+      : scaledPercent(text, /防御力提升\s*(\d+(?:\.\d+)?)(?:\((\d+(?:\.\d+)?)\))?%/, level),
     damageReduction: damageReduction(text, level),
     damageTransfer: scaledPercent(text, /所受伤害的\s*(\d+(?:\.\d+)?)(?:\((\d+(?:\.\d+)?)\))?%进行伤害分配/, level),
     barrierPercent: scaledPercent(text, /相当于自身最大生命值\s*(\d+(?:\.\d+)?)(?:\((\d+(?:\.\d+)?)\))?%的防护罩/, level),

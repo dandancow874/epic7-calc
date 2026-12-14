@@ -4465,7 +4465,7 @@ export const Heroes: Record<string, Hero> = {
   fenne: new Hero({
     element: HeroElement.ice,
     class: HeroClass.soul_weaver,
-    heroSpecific: ['casterMaxHP', 'casterInjury'],
+    heroSpecific: ['casterMaxHP', 'casterInjuryPercent'],
     baseAttack: 621,
     baseHP: 6034,
     baseDefense: 775,
@@ -4473,7 +4473,7 @@ export const Heroes: Record<string, Hero> = {
       return hero.getAttack(artifact, inputValues, attackMultiplier, skill, soulburn, HitType.normal) * 2.5;
     },
     attackIncrease: (inputValues: DamageFormData) => {
-      return 1 + Math.min(inputValues.casterInjury / Math.max(inputValues.casterMaxHP, 1), 1) * 3;
+      return 1 + (inputValues.casterInjuryPercent ?? 0) / 100 * 3;
     },
     skills: {
       s1: new Skill({

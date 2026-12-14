@@ -446,7 +446,7 @@ export function CalculatorWorkspace({ requestedMode = 'damage', onModeChange, ma
   }, [attackerId, artifactId, mergedValues]);
 
   useEffect(() => {
-    const effects = resolveDefenderArtifactEffects(defenderArtifact, Number(defender.defenderArtifactLevel ?? 30));
+    const effects = resolveDefenderArtifactEffects(defenderArtifact, Number(defender.defenderArtifactLevel ?? 30), Number(defender.targetCurrentHPPercent ?? 100));
     const activeBuild = defenderBuilds.find((preset) => preset.id === defenderBuildId);
     const hasShieldSet = defender.targetShieldSet ?? (defender.useBuildPreset !== false && Boolean(activeBuild?.sets.includes('set_shield')));
     setDefender((current) => {
@@ -462,7 +462,7 @@ export function CalculatorWorkspace({ requestedMode = 'damage', onModeChange, ma
       return (['targetMaxHPIncrease', 'targetDefenseIncrease', 'damageReduction', 'damageTransfer', 'targetBarrier'] as const)
         .every((key) => current[key] === next[key]) ? current : next;
     });
-  }, [defenderArtifact, defender.defenderArtifactCode, defender.defenderArtifactLevel, defender.targetMaxHP,
+  }, [defenderArtifact, defender.defenderArtifactCode, defender.defenderArtifactLevel, defender.targetMaxHP, defender.targetCurrentHPPercent,
     defender.targetLingeringFragranceStack, defender.targetDivinityStack, defender.targetHasSuperhumanization,
     defender.targetHasCollapse, defender.targetDetermination, defender.targetSkillTreeCompleted, defender.targetShieldSet, defender.targetBarrierPercent, defender.useBuildPreset, defenderBuildId, defenderBuilds, defenderId]);
 
@@ -1000,6 +1000,9 @@ function CombatPanel(props: {
 }) {
   const hero = Heroes[props.heroId] ?? Heroes.abigail;
   const artifact = props.artifactId ? Artifacts[props.artifactId] : null;
+  const injuryPercent = props.heroId === 'fenne'
+    ? new DamageEngine(props.heroId, props.artifactId || 'noProc', props.values).form.casterInjuryPercent
+    : undefined;
   const fields: ReadonlyArray<readonly [string, string, number, number]> = props.side === 'defender' && hero.equalizesAttackDefense
     ? numberFields.defender.map((field) => field[0] === 'targetDefense'
         ? ['targetAttack', '攻击 / 开局防御', 0, 10000] as const
@@ -1023,6 +1026,7 @@ function CombatPanel(props: {
     : [
       ...(Object.keys(hero.specialtyChangeStats).length ? ['targetSkillTreeCompleted'] : []),
       ...(props.heroId === 'bunny_girl_mafia_yufine' ? ['targetDetermination'] : []),
+      ...(props.defenderArtifact?.code === 'noble-oath' ? ['targetCurrentHPPercent'] : []),
     ];
   const activeExtraBuffs = extraAttackerBuffs
     .filter(([key]) => !(props.heroId === 'nil' && key === 'casterPoisonMistStack'))
@@ -1147,7 +1151,7 @@ function CombatPanel(props: {
               key={field}
               field={field}
               label={calculatorSpecialFieldLabel(props.heroId, field, props.values[field])}
-              value={props.values[field]}
+              value={field === 'casterInjuryPercent' ? injuryPercent : props.values[field]}
               maximum={hero.heroSpecificMaximums?.[field]
                 ?? artifact?.artifactSpecificMaximums?.[field]}
               locked={props.side === 'attacker'
@@ -1227,7 +1231,7 @@ function SpecialInput(props: {
   const value = Number(props.value ?? config?.defaultValue ?? min);
   return (
     <label className="special-input">
-      <span title={fieldName(props.field)}>{props.label || shortFieldName(props.field)}</span>
+      <span title={config?.hint || fieldName(props.field)}>{props.label || shortFieldName(props.field)}</span>
       <input
         type="number"
         min={min}
@@ -2311,6 +2315,9 @@ function uniqueFields(fields: string[]) {
 function shortFieldName(field: string) {
   const names: Record<string, string> = {
     casterMaxHP: '施法者最大生命',
+    casterInjuryPercent: '伤口比例（%）',
+    casterCurrentHPPercent: '当前生命比例（%）',
+    targetCurrentHPPercent: '当前生命比例（%）',
     casterFullFocus: '满专注',
     targetInjuries: '目标伤口量',
     allyMaxHP: '前排盟友最大生命',

@@ -569,6 +569,7 @@
         "casterHasTrauma": "心理陰影",
         "casterHasWarGod": "施法者有戰神",
         "casterInjury": "自身受伤",
+        "casterInjuryPercent": "傷口比例（%）",
         "casterInvincible": "施法者無敵",
         "casterMaxHP": "Caster的最大HP",
         "casterMaxHPIncrease": "施法者最大生命值增加",

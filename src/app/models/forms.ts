@@ -75,6 +75,12 @@ export const FormDefaults: Record<string, {max?: number, min?: number, defaultVa
         min: 0,
         defaultValue: 0
     },
+    casterInjuryPercent: {
+        max: 50,
+        min: 0,
+        defaultValue: 0,
+        hint: '按未受伤口前的战斗最大生命计算；填写攻击时伤口，包含本次消耗生命形成的伤口。'
+    },
     allyMaxHP: {
         max: 50000,
         min: 1000,
@@ -723,6 +729,7 @@ export class DamageFormData {
     targetDivinityStack: number;
     casterHasPossession: boolean;
     casterInjury: number;
+    casterInjuryPercent: number | undefined;
     casterInvincible: boolean;
     casterMaxHP: number;
     casterMaxHPIncrease: number;
@@ -928,6 +935,7 @@ export class DamageFormData {
         this.casterHasPossession = _.get(data, 'casterHasPossession', false);
         this.casterInvincible = _.get(data, 'casterInvincible', false);
         this.casterInjury = _.get(data, 'casterInjury', 0);
+        this.casterInjuryPercent = _.get(data, 'casterInjuryPercent');
         this.casterMaxHP = _.get(data, 'casterMaxHP', 10000);
         this.casterMaxHPIncrease = _.get(data, 'casterMaxHPIncrease', 0);
         this.casterDefenseIncrease = _.get(data, 'casterDefenseIncrease', 0);

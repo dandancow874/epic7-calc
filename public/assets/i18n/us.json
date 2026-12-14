@@ -799,6 +799,7 @@
     "casterHasTrauma": "Trauma",
     "casterHasWarGod": "Caster has War God",
     "casterInjury": "Caster's Injuries",
+      "casterInjuryPercent": "Caster's Injury (%)",
     "casterInvincible": "Caster Invincible",
     "casterMaxHP": "Caster's Max HP",
     "casterMaxHPIncrease": "Caster Max HP Increase",

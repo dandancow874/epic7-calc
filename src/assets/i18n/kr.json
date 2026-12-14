@@ -570,6 +570,7 @@
         "casterHasTrauma": "트라우마",
         "casterHasWarGod": "시전자의 군신",
         "casterInjury": "시전자의 상처",
+        "casterInjuryPercent": "시전자의 상처 비율 (%)",
         "casterInvincible": "무적",
         "casterMaxHP": "시전자의 최대 생명력",
         "casterMaxHPIncrease": "시전자의 최대 HP 증가",

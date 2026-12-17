@@ -32,7 +32,7 @@ export function calculatorPresetSnapshot(input: {
   const hero = Heroes[heroId];
   const visible = side === 'attacker'
     ? new Set(['attack', 'critDamage', ...hero?.heroSpecific || [], ...Artifacts[artifactId]?.artifactSpecific || []])
-    : new Set(['targetMaxHP', hero?.equalizesAttackDefense ? 'targetAttack' : 'targetDefense']);
+    : new Set(['targetMaxHP', 'targetDefense', ...(hero?.equalizesAttackDefense ? ['targetAttack'] : [])]);
   if (manual) {
     for (const [field, stat] of Object.entries(side === 'attacker' ? attackerStats : defenderStats)) {
       if (!visible.has(field) || typeof values[field] !== 'number' || !Number.isFinite(values[field])) continue;

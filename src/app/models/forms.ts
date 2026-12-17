@@ -808,6 +808,7 @@ export class DamageFormData {
     targetCurrentHP: number;
     targetCurrentHPPercent: number;
     targetDefense: number;
+    targetOpeningDefenseBonus: number;
     targetIgnoresDefenseUpDown: boolean;
     targetDefenseIncrease: number;
     targetDefenseDown: boolean;
@@ -1015,6 +1016,7 @@ export class DamageFormData {
         this.targetCurrentHP = _.get(data, 'targetCurrentHP', 10000);
         this.targetCurrentHPPercent = _.get(data, 'targetCurrentHPPercent', 100);
         this.targetDefense = _.get(data, 'targetDefense', 1000);
+        this.targetOpeningDefenseBonus = _.get(data, 'targetOpeningDefenseBonus', 0);
         this.targetIgnoresDefenseUpDown = _.get(data, 'targetIgnoresDefenseUpDown', false);
         this.targetDefenseIncrease = _.get(data, 'targetDefenseIncrease', 0);
         this.targetDefenseDown = _.get(data, 'targetDefenseDown', false);
@@ -1122,7 +1124,7 @@ export class DamageFormData {
             defenseMultiplier *= BattleConstants.trauma * -1;
         }
 
-        return Math.floor(this.targetDefense * defenseMultiplier);
+        return Math.floor(this.targetDefense * defenseMultiplier + this.targetOpeningDefenseBonus);
     }
 
     // Get the caster's final max HP after modifiers

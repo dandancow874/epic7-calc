@@ -1,7 +1,7 @@
 import { Heroes } from '../../assets/data/heroes';
 import { BattleConstants } from '../../assets/data/constants';
 import type { ProfileValues } from '../../data/profiles';
-import { openingAttackDefense } from './openingStats';
+import { openingDefenseBonus } from './openingStats';
 
 const linkedTargetFields = ['targetAttack', 'targetMaxHP', 'targetCurrentHP', 'targetDefense', 'targetSpeed'] as const;
 
@@ -24,10 +24,11 @@ export function mergeCalculatorValues(attacker: ProfileValues, defender: Profile
     merged.targetCurrentHP = defenderBattleMaxHP(defender, defenderHeroId);
   }
   if (Number(defender.targetBarrier || 0) > 0) merged.targetHasBarrier = true;
+  merged.targetOpeningDefenseBonus = 0;
   if (Heroes[defenderHeroId]?.equalizesAttackDefense) {
-    const openingStats = openingAttackDefense(defenderHeroId, Number(defender.targetAttack || 0), Number(defender.targetDefense || 0));
-    merged.targetDefense = openingStats.defense;
-    if (useDefenderPreset) merged.targetAttack = openingStats.attack;
+    const defense = Number(defender.targetDefense ?? 1000);
+    merged.targetDefense = defense;
+    merged.targetOpeningDefenseBonus = openingDefenseBonus(Number(defender.targetAttack ?? 0), defense);
   }
   return merged;
 }

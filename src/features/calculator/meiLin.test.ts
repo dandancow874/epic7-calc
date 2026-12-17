@@ -66,31 +66,31 @@ describe('Mei Lin and Flame Dragon\'s Jewel', () => {
     expect(openingAttackDefense('haru', 2000, 4200)).toEqual({ attack: 2000, defense: 4200 });
   });
 
-  it('uses defender Attack for starting Defense and recalculates it when the slider changes', () => {
-    const defender = { targetAttack: 4000, targetDefense: 1200, targetMaxHP: 10000, targetDefenseUp: true };
-    const merged = mergeCalculatorValues({}, defender, true, 'mei_lin');
-    expect(merged.targetDefense).toBe(4000);
-    const engine = new DamageEngine('abigail', 'noProc', merged);
-    expect(engine.target.getDefense(engine.form, engine.getGlobalDefenseMult())).toBe(4000);
-    expect(mergeCalculatorValues({}, { ...defender, targetAttack: 5000 }, true, 'mei_lin').targetDefense).toBe(5000);
-    expect(mergeCalculatorValues({}, { ...defender, targetAttack: 1000 }, true, 'mei_lin').targetDefense).toBe(1000);
-    expect(mergeCalculatorValues({ targetAttack: 2000 }, defender, false, 'mei_lin').targetDefense).toBe(4000);
-    expect(defender.targetDefense).toBe(1200);
+  it.each([
+    [{}, 4240], [{ targetDefenseUp: true }, 4769.8], [{ targetDefenseDown: true }, 3621.9],
+    [{ targetAttackUp: true }, 4240], [{ targetAttackUpGreat: true }, 4240],
+    [{ targetDefenseUp: true, targetDefenseDown: true }, 4151.7],
+    [{ targetAttack: 800 }, 883],
+  ] as const)('applies defense changes only to the equipment panel %j', (flags, expected) => {
+    const defender = { targetAttack: 4240, targetDefense: 883, ...flags };
+    for (const linked of [true, false]) {
+      const merged = mergeCalculatorValues({ targetDefense: 1500 }, defender, linked, 'mei_lin');
+      const engine = new DamageEngine('abigail', 'noProc', merged);
+      expect(engine.target.getDefense(engine.form, engine.getGlobalDefenseMult())).toBeCloseTo(expected);
+      expect(engine.form.targetFinalDefense()).toBe(Math.floor(expected));
+      expect(defender.targetDefense).toBe(883);
+    }
   });
 
-  it.each(['targetDefenseUp', 'targetDefenseDown', 'targetDefenseDownAftermath', 'targetAttackUp', 'targetAttackUpGreat'])(
-    'keeps Mei Lin Defense and direct/extra/DoT damage unchanged with %s', (modifier) => {
-      const defender = { targetAttack: 4000, targetDefense: 1200, targetMaxHP: 10000 };
-      const attacker = { attack: 3000, critDamage: 300 };
-      const base = new DamageEngine('seaside_bellona', 'reingars_special_drink', mergeCalculatorValues(attacker, defender, true, 'mei_lin'));
-      const modified = new DamageEngine('seaside_bellona', 'reingars_special_drink', mergeCalculatorValues(attacker, { ...defender, [modifier]: true }, true, 'mei_lin'));
-      const skill = Heroes.seaside_bellona.skills.s3;
-      expect(modified.form.targetFinalDefense()).toBe(4000);
-      expect(modified.target.getDefense(modified.form, modified.getGlobalDefenseMult())).toBe(4000);
-      expect(modified.getDamage(skill)).toEqual(base.getDamage(skill));
-      expect(modified.getDotDamage(skill, DoT.burn)).toBe(base.getDotDamage(skill, DoT.burn));
-    },
-  );
+  it('matches the three observed hits on Mei Lin within 0.5%', () => {
+    const twins = Heroes.rhianna_and_luciella.skills;
+    for (const [skill, broken, observed] of [[twins.s2, false, 993], [twins.s1_bis, true, 2406], [twins.s3, true, 3176]] as const) {
+      const merged = mergeCalculatorValues({ attack: 2741, casterSpeed: 314, critDamage: 226, attackUp: broken,
+        molagoras1: 6, molagoras2: 3, molagoras3: 6 }, { targetAttack: 4240, targetDefense: 883, targetDefenseDown: broken }, true, 'mei_lin');
+      const row = new DamageEngine('rhianna_and_luciella', 'noProc', merged).getDamage(skill);
+      expect(Math.abs(row.crit! / observed - 1)).toBeLessThan(.005);
+    }
+  });
 
   it.each([['targetDefenseUp', 1920], ['targetDefenseDown', 360]])(
     'still applies %s to other heroes after switching away from Mei Lin', (modifier, expectedDefense) => {

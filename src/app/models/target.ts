@@ -7,7 +7,7 @@ export class Target {
 
     getDefense(inputValues: DamageFormData, globalDefMult: number) {
       const defMult = globalDefMult + inputValues.targetDefenseIncrease / 100;
-      return inputValues.targetDefense * defMult;
+      return inputValues.targetDefense * defMult + inputValues.targetOpeningDefenseBonus;
     }
   
     getPenetration(skill: Skill, inputValues: DamageFormData, artifact: Artifact, soulburn: boolean, casterAttack: number, casterSpeed: number, hitType: HitType) {

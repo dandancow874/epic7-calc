@@ -46,7 +46,7 @@ import { defenderBattleMaxHP, defenderOpeningBarrier, mergeCalculatorValues, isL
 import { ArtifactPicker } from './features/calculator/ArtifactPicker';
 import { attackerWithArtifact, type ArtifactComparisonContext } from './features/calculator/artifactComparison';
 import { damageRemainingPercent } from './features/calculator/damageDisplay';
-import { openingAttackDefense } from './features/calculator/openingStats';
+import { openingDefenseBonus } from './features/calculator/openingStats';
 import type { LibraryArtifact } from './library/types';
 
 type PickerState = null | 'attacker' | 'defender' | 'artifact' | 'defenderArtifact';
@@ -1004,13 +1004,10 @@ function CombatPanel(props: {
     ? new DamageEngine(props.heroId, props.artifactId || 'noProc', props.values).form.casterInjuryPercent
     : undefined;
   const fields: ReadonlyArray<readonly [string, string, number, number]> = props.side === 'defender' && hero.equalizesAttackDefense
-    ? numberFields.defender.map((field) => field[0] === 'targetDefense'
-        ? ['targetAttack', '攻击 / 开局防御', 0, 10000] as const
-        : field)
+    ? [numberFields.defender[0], ['targetAttack', '攻击', 0, 10000], ...numberFields.defender.slice(1)]
     : numberFields[props.side];
-  const openingStats = openingAttackDefense(props.heroId,
-    Number(props.values[props.side === 'attacker' ? 'attack' : 'targetAttack'] || 0),
-    Number(props.values[props.side === 'attacker' ? 'casterDefense' : 'targetDefense'] || 0));
+  const panelDefense = Number(props.values.targetDefense ?? 1000);
+  const openingBonus = openingDefenseBonus(Number(props.values.targetAttack ?? 0), panelDefense);
       const commonAttackerBuffs = [
     ...mainAttackerBuffs,
     ...(props.hasAdditionalDamage ? [['pursuitSet', '追击套', 'sets/pursuit-set.png'] as const] : []),
@@ -1133,7 +1130,7 @@ function CombatPanel(props: {
         ))}
       </div>
 
-      {props.side === 'defender' && hero.equalizesAttackDefense && <p className="opening-stat-note">防御按面板攻击 {openingStats.defense.toLocaleString()} 计算，不受攻击提升及防御提升／降低影响。</p>}
+      {props.side === 'defender' && hero.equalizesAttackDefense && <p className="opening-stat-note">开局防御 {(panelDefense + openingBonus).toLocaleString()}（固定增加 {openingBonus.toLocaleString()}），防御提升和破甲只影响面板防御。</p>}
 
       {specialFields.length > 0 && <h3 className="section-label">角色特性</h3>}
 

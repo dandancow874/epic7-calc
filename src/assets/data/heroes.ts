@@ -7644,7 +7644,6 @@ export const Heroes: Record<string, Hero> = {
     baseHP: 5178,
     baseDefense: 508,
     equalizesAttackDefense: true,
-    ignoresDefenseUpDown: true,
     skills: {
       s1: new Skill({
         id: 's1',

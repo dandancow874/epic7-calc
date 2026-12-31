@@ -18,6 +18,7 @@ export type BuildPreset = {
   imprintMode?: ImprintMode;
   imprintRank?: ImprintRank;
   exclusiveEquipmentId?: string | null;
+  exclusiveOption?: number; // 1-based skill option, zero for no effect
   rightMainStats?: { necklace: RightMainStat; ring: RightMainStat; boots: RightMainStat };
   targetStats: TargetStats;
   /** Unknown stats in a calculator snapshot stay blank until supplied by the user. */

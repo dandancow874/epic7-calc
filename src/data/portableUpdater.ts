@@ -1,12 +1,14 @@
 import { invoke } from '@tauri-apps/api/core';
 
+import domesticRepo from '../../gitee-repository.txt?raw';
+
 const RELEASES_URL = 'https://api.github.com/repos/dandancow874/epic7-calc/releases/latest';
-const PORTABLE_ZIP_PATTERN = /^Epic7\.Damage\.Calc\.Portable_v\d+\.\d+\.\d+\.zip$/;
 
 export type PortableUpdateState = {
   status: 'idle' | 'checking' | 'current' | 'available' | 'updating' | 'browserOnly' | 'error';
   currentVersion: string;
   latestVersion?: string;
+  channels?: { name: string; url: string; size?: number }[];
   downloadUrl?: string;
   downloadSize?: number;
   releaseName?: string;
@@ -45,52 +47,38 @@ export async function checkPortableUpdate(): Promise<PortableUpdateState> {
     };
   }
 
-  const release = await fetchLatestRelease();
-  if (!release?.tag_name) {
-    return {
-      status: 'error',
-      currentVersion: CURRENT_APP_VERSION,
-      message: '检查更新失败',
-    };
-  }
+  return checkPortableChannels(domesticRepo.trim());
+}
 
-  const latestVersion = normalizeVersion(release.tag_name);
-  const releaseDetails = {
-    releaseName: release.name?.trim() || `v${latestVersion}`,
-    releaseNotes: release.body?.trim() || '该版本未填写更新说明。',
-    releaseUrl: release.html_url,
-  };
-  const asset = release.assets?.find((item) => item.name && PORTABLE_ZIP_PATTERN.test(item.name));
-  if (!asset?.browser_download_url) {
-    return {
-      status: 'error',
-      currentVersion: CURRENT_APP_VERSION,
-      latestVersion,
-      ...releaseDetails,
-      message: '最新 Release 没有便携版 zip',
-    };
+export async function checkPortableChannels(repo: string): Promise<PortableUpdateState> {
+  const sources = [{name:'国外 GitHub', api: RELEASES_URL, root:'https://github.com/dandancow874/epic7-calc'}];
+  if (/^[\w-]+\/[\w.-]+$/.test(repo) && !/\/\.{1,2}$/.test(repo)) {
+    sources.unshift({name:'国内 Gitee', api:'https://gitee.com/api/v5/repos/' + repo + '/releases/latest', root:'https://gitee.com/' + repo});
   }
-
-  if (compareVersions(latestVersion, CURRENT_APP_VERSION) <= 0) {
-    return {
-      status: 'current',
-      currentVersion: CURRENT_APP_VERSION,
-      latestVersion,
-      downloadUrl: asset.browser_download_url,
-      downloadSize: asset.size,
-      ...releaseDetails,
-      message: '已是最新版本',
-    };
-  }
-
+  const results = await Promise.all(sources.map(async source => {
+    const release = await fetchLatestRelease(source.api);
+    const tag = release?.tag_name;
+    if (!tag || !/^v?\d+\.\d+\.\d+$/.test(tag) || !Array.isArray(release.assets)) return null;
+    const version = normalizeVersion(tag);
+    const file = 'Epic7.Damage.Calc.Portable_v' + version + '.zip';
+    const asset = release.assets.find(item => item?.name === file);
+    if (!asset) return null;
+    const url = source.root + '/releases/download/' + tag + '/' + file;
+    return {release, version, root:source.root, channel:{name:source.name, url, size:asset.size}};
+  }));
+  const available = results.filter(item => item !== null).sort((a,b) => compareVersions(b.version, a.version));
+  if (!available.length) return {status:'error', currentVersion:CURRENT_APP_VERSION, message:'未找到可用的便携版更新包'};
+  const {release, version:latestVersion, root, channel} = available[0];
+  const newer = compareVersions(latestVersion, CURRENT_APP_VERSION) > 0;
   return {
-    status: 'available',
-    currentVersion: CURRENT_APP_VERSION,
-    latestVersion,
-    downloadUrl: asset.browser_download_url,
-    downloadSize: asset.size,
-    ...releaseDetails,
-    message: `发现 ${latestVersion}`,
+    status: newer ? 'available' : 'current',
+    currentVersion: CURRENT_APP_VERSION, latestVersion,
+    channels: available.filter(item => item.version === latestVersion).map(item => item.channel),
+    downloadUrl: channel.url, downloadSize: channel.size,
+    releaseName: release.name || 'v' + latestVersion,
+    releaseNotes: release.body || '该版本未填写更新说明。',
+    releaseUrl: root + '/releases/' + (channel.name === '国外 GitHub' ? 'tag/' : '') + release.tag_name,
+    message: newer ? '发现 ' + latestVersion : '已是最新版本',
   };
 }
 
@@ -124,12 +112,12 @@ function compareVersions(left: string, right: string) {
   return 0;
 }
 
-async function fetchLatestRelease(): Promise<GitHubRelease | null> {
+async function fetchLatestRelease(api: string): Promise<GitHubRelease | null> {
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 5000);
   try {
-    const response = await fetch(RELEASES_URL, {
-      headers: { Accept: 'application/vnd.github+json' },
+    const response = await fetch(api, {
+      headers: { Accept: 'application/json' },
       signal: controller.signal,
     });
     if (!response.ok) return null;

@@ -1,6 +1,7 @@
 {
   "heroes": {
     "nil": "Nil",
+    "azure_blood_ravi": "Azure Blood Ravi",
     "psyche": "Psyche",
     "bunny_girl_maid_cecilia": "Bunny Girl Maid Cecilia",
     "bunny_girl_great_detective_moro": "Bunny Girl Great Detective Moro",
@@ -408,6 +409,7 @@
     "zio": "Zio"
   },
   "artifacts": {
+    "cold_blood_that_swallowed_the_sun": "Cold Blood That Swallowed the Sun",
     "dreamless_sleep": "Dreamless Sleep",
     "covert_service": "Covert Service",
     "flame_dragons_jewel": "Flame Dragon's Jewel",

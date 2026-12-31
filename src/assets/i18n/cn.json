@@ -1,6 +1,7 @@
 {
     "heroes": {
     "nil": "倪尔",
+    "azure_blood_ravi": "演武萝菲",
     "psyche": "赛姬",
     "bunny_girl_maid_cecilia": "兔女郎女仆赛西莉亚",
       "bunny_girl_great_detective_moro": "兔女郎名侦探茉萝",
@@ -409,6 +410,7 @@
         "ae_winter": "aewinter"
     },
     "artifacts": {
+    "cold_blood_that_swallowed_the_sun": "吞噬太阳的冷血",
     "dreamless_sleep": "无梦之眠",
     "covert_service": "隐秘服务",
       "flame_dragons_jewel": "火龙宝石",

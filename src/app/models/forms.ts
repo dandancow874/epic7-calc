@@ -313,6 +313,7 @@ export const FormDefaults: Record<string, {max?: number, min?: number, defaultVa
     casterHasArchdemonsMight: {
         icon: 'buffs/archdemons-might-buff.png',
     },
+    azureRaviTurnStart: { default: false },
     targetIsHero: {
         default: true
     },

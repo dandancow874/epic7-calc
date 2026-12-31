@@ -56,6 +56,16 @@ const attackModifiers = [
 
 const damageMultSets = ['rageSet', 'fervorSet', 'torrentSet'];
 
+// Count each positive status once, excluding sets, elemental advantage and debuffs.
+const raviBuffFields = [
+  'azureRaviCritChance', 'increasedCritDamage', 'casterHasExploitWeakness',
+  'casterVigor', 'casterEnraged', 'casterRampage', 'casterFury', 'casterPerception',
+  'casterHasStealth', 'casterHasBarrier', 'casterHasCascade', 'casterHasAbundance',
+  'casterHasChallenge', 'casterHasSpecialFriendship', 'casterHasSuperhumanization',
+  'casterIndomitable', 'casterAttackMission', 'casterDefenseMission',
+  'casterHasStellarKnowledge', 'casterHasExplosives', 'casterMoraleStack',
+];
+
 export class DamageEngine {
   form: DamageFormData;
   target = new Target();
@@ -87,12 +97,40 @@ export class DamageEngine {
       heroID: heroId,
       artifactLevel: values.artifactLevel ?? 30,
     });
+    if (heroId === 'azure_blood_ravi') {
+      const hp = this.form.casterFinalMaxHP(this.currentArtifact);
+      const cost = values.azureRaviTurnStart
+        ? Math.floor(hp * this.form.casterCurrentHPPercent / 250 + 1e-8) : 0;
+      const buffs = this.turnStartBuffs;
+      if (cost >= 2000) buffs.azureRaviCritChance = true;
+      if (cost >= 4000) buffs.increasedCritDamage = true;
+      if (cost >= 6000) buffs.casterHasExploitWeakness = true;
+      if (cost >= 8000) {
+        buffs.attackUp = false;
+        buffs.attackUpGreat = true;
+      }
+      if (cost >= 10000) {
+        buffs.casterHasIncreasePenetration = false;
+        buffs.casterHasIncreasePenetrationGreater = true;
+      }
+      Object.assign(this.form, buffs);
+      const active = { ...values, ...buffs };
+      const count = Number(Boolean(active.attackUp || active.attackUpGreat))
+        + Number(Boolean(active.casterHasIncreasePenetration || active.casterHasIncreasePenetrationGreater))
+        + raviBuffFields.filter(key => active[key]).length;
+      this.form.casterNumberOfBuffs = count;
+      this.turnStartSummary = (values.azureRaviTurnStart ? 'S2 消耗 ' + cost + ' 生命 · ' : '')
+        + 'S1 强化 ' + count + ' 个（+' + count * 6 + '%）';
+    }
     if (heroId === 'fenne') {
       const maxHP = this.form.casterFinalMaxHP(this.currentArtifact);
       this.form.casterInjuryPercent = fenneInjuryPercent(this.form, maxHP);
       this.form.casterInjury = maxHP * this.form.casterInjuryPercent / 100;
     }
   }
+
+  readonly turnStartBuffs: Record<string, boolean> = {};
+  readonly turnStartSummary?: string;
 
   get currentHero() {
     return Heroes[this.heroId] ?? Heroes.abigail;

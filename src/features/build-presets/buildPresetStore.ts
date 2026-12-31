@@ -1,3 +1,4 @@
+import { equipmentSet } from './setCatalog';
 import { readPortableJson, writePortableJson } from '../../data/portableData';
 import { emptyTargetStats, type BuildPreset } from './types';
 import { forecastPreset, forecastRoster } from './forecastRoster';
@@ -60,6 +61,7 @@ export async function createManualBuildPreset(heroCode: string, base?: BuildPres
     imprintMode: base?.imprintMode || 'self',
     imprintRank: base?.imprintRank || 'SSS',
     exclusiveEquipmentId: base?.exclusiveEquipmentId || null,
+    exclusiveOption: base?.exclusiveOption,
     rightMainStats: { necklace: 'auto', ring: 'auto', boots: 'auto', ...(base?.rightMainStats || {}) },
     targetStats: { ...emptyTargetStats, ...(base?.targetStats || {}) },
     missingStats: base?.missingStats ? [...base.missingStats] : undefined,
@@ -132,8 +134,12 @@ function normalizeDb(db: Partial<BuildPresetDb>): BuildPresetDb {
 }
 
 function normalizePreset(preset: BuildPreset): BuildPreset {
+  // Older imports recorded each pair of Warfare pieces as a separate set.
+  const sets = preset.sets ?? [];
+  const remaining = sets.filter(code => code !== 'set_opener').reduce((n, code) => n - equipmentSet(code).pieces, 6);
   return {
     ...preset,
+    sets: sets.filter((code, i) => code !== 'set_opener' || (remaining >= 4 && sets.indexOf(code) === i)),
     artifactLevel: preset.artifactLevel ?? 30,
     imprintMode: preset.imprintMode || 'self',
     imprintRank: preset.imprintRank || 'SSS',

@@ -9,7 +9,7 @@ export const equipmentSets: EquipmentSet[] = [
   { code: 'set_fervor', name: '全力套装', pieces: 2, icon: '/assets/sets/fervor-set.png' },
   { code: 'set_revenge', name: '复仇套', pieces: 4, icon: icon('setrevenge') }, { code: 'set_scar', name: '伤口套', pieces: 4, icon: icon('setinjury') },
   { code: 'set_shield', name: '保护套', pieces: 4, icon: icon('setprotection') }, { code: 'set_revenant', name: '逆袭套', pieces: 4, icon: icon('setreversal') },
-  { code: 'set_riposte', name: '截击套', pieces: 4, icon: icon('setriposte') }, { code: 'set_opener', name: '开幕套', pieces: 2, icon: icon('setwarfare') },
+  { code: 'set_riposte', name: '截击套', pieces: 4, icon: icon('setriposte') }, { code: 'set_opener', name: '开战套', pieces: 4, icon: icon('setwarfare') },
   { code: 'set_cri', name: '暴击套', pieces: 2, icon: icon('setcritical') }, { code: 'set_acc', name: '命中套', pieces: 2, icon: icon('sethit') },
   { code: 'set_res', name: '抗性套', pieces: 2, icon: icon('setresist') }, { code: 'set_max_hp', name: '生命套', pieces: 2, icon: icon('sethealth') },
   { code: 'set_def', name: '防御套', pieces: 2, icon: icon('setdefense') }, { code: 'set_immune', name: '免疫套', pieces: 2, icon: icon('setimmunity') },

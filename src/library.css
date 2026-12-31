@@ -849,3 +849,7 @@
   .hero-card,
   .artifact-card { transition: none; }
 }
+
+.update-channel-picker { display:flex; grid-column:1/-1; gap:8px; }
+.update-channel-picker button { flex:1; padding:7px; border:1px solid #64798a; border-radius:6px; background:#18232b; color:#eaf5ff; cursor:pointer; }
+.update-channel-picker button[aria-pressed=true] { background:#126e9a; border-color:#68d2ff; color:white; }

@@ -2,6 +2,7 @@ export const latestChangedHeroIds = [
   // User-selected featured heroes.
   'renoa',
   'haru',
+  'azure_blood_ravi',
 
   // December 10 additions and exclusive equipment.
   'nil',

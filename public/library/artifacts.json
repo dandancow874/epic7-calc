@@ -1,5 +1,24 @@
 [
   {
+    "code": "cold-blood-that-swallowed-the-sun",
+    "name": "吞噬太阳的冷血",
+    "nameEn": "Cold Blood That Swallowed the Sun",
+    "nameZht": "吞噬太陽的冷血",
+    "description": "寒意沿脊背蔓延，心底的温暖逐渐消散。她终于直面一直回避的真相。",
+    "skillDescription": "最大生命值提升5(10)%。消灭敌人时，获得10点灵魂，并恢复自身最大生命值的20(40)%。击杀效果每3回合最多发动1次。",
+    "rarity": 5,
+    "role": "thief",
+    "limited": false,
+    "stats": {
+      "atk": 273,
+      "hp": 416,
+      "def": 0
+    },
+    "image": "/library/artifacts/cold-blood-that-swallowed-the-sun.png",
+    "artwork": "/library/artifact-artworks/cold-blood-that-swallowed-the-sun.png",
+    "publishDate": "2027-01-07"
+  },
+  {
     "code": "a-bosss-dignity",
     "name": "老大的威严",
     "nameEn": "A Boss's Dignity",

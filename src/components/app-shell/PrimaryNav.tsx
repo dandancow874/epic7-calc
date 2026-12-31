@@ -71,6 +71,17 @@ export function PrimaryNav({ page, onNavigate, uiScale, onUiScaleChange }: Props
     if (nextState.status === 'available') setUpdateNoticeDismissed(false);
   };
 
+  const channels = updateState.status === 'available' && !!updateState.channels?.length && (
+    <div className="update-channel-picker" role="group" aria-label="下载渠道">
+      {updateState.channels.map(channel => (
+        <button type="button" key={channel.url} aria-pressed={updateState.downloadUrl === channel.url}
+          onClick={() => setUpdateState(state => ({ ...state, downloadUrl: channel.url, downloadSize: channel.size }))}>
+          {channel.name}
+        </button>
+      ))}
+    </div>
+  );
+
   return (
     <>
       <nav className="primary-nav" aria-label="Epic7 Damage Calc 主导航">
@@ -99,6 +110,7 @@ export function PrimaryNav({ page, onNavigate, uiScale, onUiScaleChange }: Props
             <strong>发现新版本 v{updateState.latestVersion}</strong>
             <span>{releaseSummary(updateState.releaseNotes)}</span>
           </div>
+          {channels}
           <div className="portable-update-notice__actions">
             <button type="button" onClick={() => setUpdateNoticeDismissed(true)}>稍后</button>
             <button type="button" className="primary" onClick={() => {
@@ -131,6 +143,7 @@ export function PrimaryNav({ page, onNavigate, uiScale, onUiScaleChange }: Props
               </button>
             </div>
 
+            {channels}
             {updateState.latestVersion && updateState.releaseNotes && (
               <section className="ui-release-notes" aria-label={`${updateState.releaseName || `v${updateState.latestVersion}`} 更新说明`}>
                 <div>
@@ -161,7 +174,7 @@ function updateMessage(state: PortableUpdateState) {
     const size = formatBytes(state.downloadSize);
     return `发现新版本 ${state.latestVersion}${size ? `，下载包 ${size}` : ''}`;
   }
-  return state.message || '点击按钮检查 GitHub Release';
+  return state.message || '点击检查更新';
 }
 
 function formatBytes(bytes?: number) {

@@ -3655,7 +3655,6 @@
     "source": "community",
     "sets": [
       "set_max_hp",
-      "set_opener",
       "set_opener"
     ],
     "artifactCode": "thorn-of-the-blue-rose",
@@ -5714,7 +5713,6 @@
     "source": "community",
     "sets": [
       "set_immune",
-      "set_opener",
       "set_opener"
     ],
     "artifactCode": "tome-of-lifes-end",
@@ -8069,7 +8067,6 @@
     "source": "community",
     "sets": [
       "set_opener",
-      "set_opener",
       "set_penetrate"
     ],
     "artifactCode": "flame-dragons-jewel",
@@ -8855,7 +8852,6 @@
     "source": "community",
     "sets": [
       "set_immune",
-      "set_opener",
       "set_opener"
     ],
     "artifactCode": "holy-sacrifice",
@@ -9948,32 +9944,34 @@
     "name": "社区主流高配",
     "source": "community",
     "sets": [
-      "set_opener",
-      "set_speed"
+      "set_acc",
+      "set_att"
     ],
-    "artifactCode": "new-year-cookies",
-    "artifactName": "New Year Cookies",
+    "artifactCode": "atmas-portal",
+    "artifactName": "Atma's Portal",
     "targetStats": {
-      "atk": 2407,
-      "hp": 14345,
-      "def": 1572,
-      "spd": 187,
-      "chc": 34,
-      "chd": 174,
-      "eff": 119,
-      "efr": 23,
-      "gs": 382
+      "atk": 3198,
+      "hp": 13110,
+      "def": 1393,
+      "spd": 121,
+      "chc": 65,
+      "chd": 256,
+      "eff": 50,
+      "efr": 52,
+      "gs": 395
     },
     "selection": {
       "source": "Fribbels Hero Library community builds",
-      "fetched_at": "2026-07-21T19:31:56.4559554Z",
-      "latest_sample_date": "2026-07-21",
+      "source_url": "https://fribbels.github.io/e7/hero-library.html",
+      "fetched_at": "2026-12-30T06:39:37.444Z",
+      "latest_sample_date": "2026-12-15",
       "recent_days": 120,
-      "total_samples_seen": 47,
-      "valid_complete_samples": 2,
-      "elite_samples": 1,
+      "total_samples_seen": 52,
+      "valid_complete_samples": 5,
+      "elite_samples": 2,
       "archetype_samples": 1,
-      "method": "最近120天有效完整套装 -> 修正装备分前25% -> 最常见流派 -> 属性中位数与最常用神器"
+      "method": "最近120天有效完整套装 -> 修正装备分前25% -> 最常见流派 -> 属性中位数与最常用神器",
+      "note": "仅保留每名角色一份聚合预设；社区攻击/生命/防御存在最高2%的匿名扰动。"
     }
   },
   {
@@ -12131,7 +12129,6 @@
     "source": "community",
     "sets": [
       "set_max_hp",
-      "set_opener",
       "set_opener"
     ],
     "artifactCode": "magarahas-tome",

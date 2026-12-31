@@ -1,5 +1,267 @@
 [
   {
+    "code": "azure-blood-ravi",
+    "gameId": "c5019",
+    "name": "演武萝菲",
+    "nameEn": "Azure Blood Ravi",
+    "nameZht": "演武蘿菲",
+    "nicknames": [
+      "演舞萝菲",
+      "水萝菲",
+      "冰萝菲",
+      "水斧",
+      "Azure Blood Dancer Ravi"
+    ],
+    "attribute": "ice",
+    "role": "thief",
+    "rarity": 5,
+    "zodiac": "scorpion",
+    "publishDate": "2027-01-07",
+    "descriptionLine": "为证明自身价值而战的少女",
+    "story": "记忆交错，她在战斗中寻找自己存在的意义。",
+    "profile": {
+      "hobby": "",
+      "likes": "",
+      "dislikes": "",
+      "motto": "",
+      "specialty": "",
+      "voiceCv": {}
+    },
+    "baseStats": {
+      "atk": 1228,
+      "hp": 6266,
+      "def": 473,
+      "spd": 113,
+      "chc": 0.23,
+      "chd": 1.5,
+      "eff": 0,
+      "efr": 0
+    },
+    "artwork": "/library/heroes/azure-blood-ravi.webp",
+    "avatar": "/library/heroes/azure-blood-ravi-avatar.png",
+    "skills": [
+      {
+        "id": "sk_c5019_1",
+        "name": "苍蓝锁链",
+        "description": "挥斧攻击敌人。自身持有的强化效果越多，伤害量越高。",
+        "icon": "/library/heroes/azure-blood-ravi-sk_c5019_1.png",
+        "cooldown": "",
+        "soulGain": 1,
+        "pointType": null,
+        "pointRequire": 0,
+        "pointGain": 0,
+        "soulBurn": {
+          "cost": 10,
+          "description": "伤害量提升，不会触发夹攻。"
+        },
+        "isAoe": false,
+        "dealsDamage": true,
+        "enhancements": [
+          {
+            "level": 1,
+            "text": "伤害量提升5%"
+          },
+          {
+            "level": 2,
+            "text": "伤害量提升5%"
+          },
+          {
+            "level": 3,
+            "text": "伤害量提升5%"
+          },
+          {
+            "level": 4,
+            "text": "伤害量提升5%"
+          },
+          {
+            "level": 5,
+            "text": "伤害量提升10%"
+          }
+        ],
+        "multipliers": [
+          {
+            "id": "skill_multiplier",
+            "name": "技能倍率",
+            "items": [
+              {
+                "key": "att_rate",
+                "label": "基础倍率(Attack Rate)",
+                "value": "0.8",
+                "displayValue": "0.8（烧魂 1.2）"
+              },
+              {
+                "key": "buff_scaling",
+                "label": "每个自身强化效果增伤",
+                "value": "6%",
+                "displayValue": "6%"
+              },
+              {
+                "key": "pow",
+                "label": "修正倍率(Pow)",
+                "value": "1",
+                "displayValue": "1"
+              }
+            ]
+          }
+        ],
+        "effects": []
+      },
+      {
+        "id": "sk_c5019_2",
+        "name": "冻结之血",
+        "description": "自身以外的我军额外回合开始时，使自身速攻值提升20(30)%，每3回合最多发动1次。自身回合开始时消耗当前生命值的40%，根据消耗量依次获得以下强化效果。\n2000以上，暴击率提升1回合。\n4000以上，暴击伤害提升1回合。\n6000以上，突破弱点。\n8000以上，攻击力大幅提升1回合。\n10000以上，穿透大幅提升。",
+        "icon": "/library/heroes/azure-blood-ravi-sk_c5019_2.png",
+        "cooldown": "冷却时间3回合",
+        "soulGain": 0,
+        "pointType": null,
+        "pointRequire": 0,
+        "pointGain": 0,
+        "soulBurn": null,
+        "isAoe": false,
+        "dealsDamage": false,
+        "enhancements": [
+          {
+            "level": 1,
+            "text": "速攻值提升1%"
+          },
+          {
+            "level": 2,
+            "text": "速攻值提升2%"
+          },
+          {
+            "level": 3,
+            "text": "速攻值提升2%"
+          },
+          {
+            "level": 4,
+            "text": "速攻值提升2%"
+          },
+          {
+            "level": 5,
+            "text": "速攻值提升3%"
+          }
+        ],
+        "multipliers": [],
+        "effects": [
+          {
+            "id": "105",
+            "name": "暴击率提升",
+            "type": "buff",
+            "description": "暴击率提升50%。",
+            "icon": null
+          },
+          {
+            "id": "112",
+            "name": "暴击伤害提升",
+            "type": "buff",
+            "description": "暴击伤害提升70%。",
+            "icon": "/assets/buffs/critical-hit-damage-buff.png"
+          },
+          {
+            "id": "141",
+            "name": "突破弱点",
+            "type": "buff",
+            "description": "攻击时，伤害量提升20%。攻击后解除。",
+            "icon": null
+          },
+          {
+            "id": "133",
+            "name": "攻击力大幅提升",
+            "type": "buff",
+            "description": "攻击力提升75%。",
+            "icon": "/assets/buffs/greater-attack-buff.png"
+          },
+          {
+            "id": "159",
+            "name": "穿透大幅提升",
+            "type": "buff",
+            "description": "攻击时，对目标造成35%的防御力穿透。发动单一攻击时，效果提升为2倍。攻击后解除。",
+            "icon": null
+          }
+        ]
+      },
+      {
+        "id": "sk_c5019_3",
+        "name": "存在的证明",
+        "description": "用巨斧攻击敌人，消灭目标时获得额外回合。若目标为英雄，无视减伤和伤害分摊效果。此攻击不会触发反击。",
+        "icon": "/library/heroes/azure-blood-ravi-sk_c5019_3.png",
+        "cooldown": "冷却时间5(4)回合",
+        "soulGain": 3,
+        "pointType": null,
+        "pointRequire": 0,
+        "pointGain": 0,
+        "soulBurn": null,
+        "isAoe": false,
+        "dealsDamage": true,
+        "enhancements": [
+          {
+            "level": 1,
+            "text": "伤害量提升5%"
+          },
+          {
+            "level": 2,
+            "text": "伤害量提升5%"
+          },
+          {
+            "level": 3,
+            "text": "冷却时间减少1回合"
+          },
+          {
+            "level": 4,
+            "text": "伤害量提升5%"
+          },
+          {
+            "level": 5,
+            "text": "伤害量提升15%"
+          }
+        ],
+        "multipliers": [
+          {
+            "id": "skill_multiplier",
+            "name": "技能倍率",
+            "items": [
+              {
+                "key": "att_rate",
+                "label": "基础倍率(Attack Rate)",
+                "value": "1.7",
+                "displayValue": "1.7"
+              },
+              {
+                "key": "pow",
+                "label": "修正倍率(Pow)",
+                "value": "1",
+                "displayValue": "1"
+              }
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "id": "add_turn",
+            "name": "额外回合",
+            "type": "common",
+            "description": "令目标可以再行动一次。",
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "devotion": [
+      {
+        "self_type": "max_hp_rate",
+        "self_effect_max": 0.21,
+        "self_effect": 0.21,
+        "public_type": "att_rate",
+        "public_effect_max": 0.12,
+        "public_effect": 0.12,
+        "public_slot": ""
+      }
+    ],
+    "exclusives": [],
+    "tags": [],
+    "dataStatus": "complete"
+  },
+  {
     "code": "bunny-girl-mafia-yufine",
     "gameId": "c7016",
     "name": "兔女郎黑手党优芬妮",

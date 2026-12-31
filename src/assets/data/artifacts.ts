@@ -7,6 +7,11 @@ import { ArtifactDamageType } from "src/app/models/artifact"
 
 //TODO: add ftene artifact
 export const Artifacts: Record<string, Artifact> = {
+  cold_blood_that_swallowed_the_sun: new Artifact({
+    id: 'cold_blood_that_swallowed_the_sun', exclusive: HeroClass.thief,
+    type: ArtifactDamageType.health_only, maxHP: 1.1,
+    scale: Array.from({ length: 11 }, (_, i) => (1050 + 5 * i) / 1000),
+  }),
   // Dispel and CR only: intentionally no direct or additional damage boost.
   dreamless_sleep: new Artifact({ id: 'dreamless_sleep', exclusive: HeroClass.soul_weaver }),
   noProc: new Artifact({}),

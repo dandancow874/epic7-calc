@@ -76,21 +76,6 @@ http://127.0.0.1:5174
 
 ## 打包 Windows exe
 
-一键更新 assets、重新打包并启动 exe：
-
-```text
-update-assets-build.bat
-```
-
-双击该脚本会自动执行：
-
-1. 检查 Node.js / npm / Rust Cargo
-2. 如果缺少 `node_modules`，自动执行 `npm install`
-3. 从上游仓库更新 assets
-4. 重新打包 Windows exe
-5. 覆盖 `release/Epic7 Damage Calc Portable.exe`
-6. 启动新版 exe
-
 只生成可运行 exe：
 
 ```bash
@@ -115,54 +100,9 @@ release/Epic7 Damage Calc Portable.exe
 npm run tauri -- build
 ```
 
-## Assets 更新说明
+## 数据更新
 
-目前英雄、神器、技能公式等核心 assets 数据会被打包进 exe。  
-因此更新 assets 后，需要重新打包 exe 才会生效。
-
-只更新源码 assets：
-
-```bash
-npm run assets:update
-```
-
-这个脚本会从上游仓库拉取最新 assets，并同步到项目源码中。同步后请重新打包。
-
-推荐直接使用：
-
-```text
-update-assets-build.bat
-```
-
-它会自动完成“更新 assets + 重新打包 + 覆盖便携 exe + 启动程序”。
-
-> 注意：当前版本还没有实现“运行中的 exe 直接热更新 `data/assets` 后立刻生效”。这是后续计划。
-
-### 更新 / 打包常见问题
-
-如果更新 assets 后打包时报类似错误：
-
-```text
-Cannot find module 'src/app/models/hero-enums'
-```
-
-意思是上游 assets 的代码结构有变化，新的数据文件引用了本地程序需要提供的兼容模型。当前项目已经内置：
-
-```text
-src/app/models/hero-enums.ts
-```
-
-用于兼容新版 assets 的职业、星级、星座枚举。正常情况下直接重新拉取最新源码后再运行 `update-assets-build.bat` 即可。
-
-如果以后又出现新的 `Cannot find module ...`，通常不是 assets 下载失败，而是上游 assets 又新增了依赖。需要在 `src/app/models/` 或对应位置补一个兼容文件，再重新打包。
-
-如果覆盖便携 exe 失败，通常是旧版 exe 还在运行。先关闭程序，再重新运行 `update-assets-build.bat`。
-
-如果上游新增了新的装备套装、Buff 或计算字段，assets 更新后可能只会先带来数据和翻译。桌面版界面仍需要在本地代码里接入对应开关，才能显示在页面上并参与计算。例如当前已接入新版 assets 中的 `fervorSet`，中文显示为“热情套装”。
-
-角色或神器如果在 assets 中提供了 `barrier` / `barrier2` 公式，桌面版会在技能表上方的“追加来源”区域显示护盾值。追伤类神器、DoT 伤害也会显示在同一区域。
-
-只要角色或神器特性包含 `casterMaxHP`，桌面版会自动追加 `casterMaxHPIncrease` 与 `casterLingeringFragranceStack` 输入项，中文分别显示为“最大生命增加(%)”和“余香”。这些字段会进入 `casterFinalMaxHP` 计算，因此会影响 HP 相关伤害或护盾。
+英雄、神器与计算公式由 E7 Tools 维护。使用 `scripts/sync-calculator-from-e7-tools.ps1` 同步后重新打包，保留本地个人配置。
 
 ## 发布便携版
 
@@ -210,3 +150,9 @@ Epic Seven、英雄头像、技能图标、神器图标等游戏素材版权归�
 - 优化 CR 截图识别速度
 - 进一步完善 profile 管理
 - 支持更多伤害来源的拆分显示
+
+## Gitee 国内下载
+
+已配置 [Gitee 国内镜像](https://gitee.com/deathdick/epic7-calc)，镜像无匹配包时使用 GitHub。如需换仓库，在项目根目录的 `gitee-repository.txt` 只填一行 `用户名/epic7-calc`，重新构建客户端。不要填写令牌或完整网址。留空关闭国内渠道。
+
+在两个平台发布同一份 `Epic7.Damage.Calc.Portable_vX.Y.Z.zip`，标签使用 `vX.Y.Z`，替换为实际版本。确认附件可匿名下载。客户端只展示最新可用版本对应的渠道，镜像落后时不提供旧包。

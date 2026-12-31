@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, ChevronDown, ChevronUp, MoreHorizontal, Plus, RefreshCw, Search, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, MoreHorizontal, Plus, ArrowLeftRight, Search, X } from 'lucide-react';
 import { Artifacts } from 'src/assets/data/artifacts';
 import { Heroes } from 'src/assets/data/heroes';
 import { FormDefaults } from 'src/app/models/forms';
@@ -28,7 +28,6 @@ import {
   skillName,
   type UiLanguage,
 } from './data/catalog';
-import { checkAssetsUpdate, importLatestAssets, loadAssetsMarker, type AssetsUpdateState } from './data/assetsUpdater';
 import { createProfile, deleteProfile, hydrateProfilesFromDisk, listProfiles, loadProfile, renameProfile, saveProfile, selectProfile } from './data/profiles';
 import type { ProfileSummary, ProfileValues, Side } from './data/profiles';
 import { loadRecentHeroes, rememberHero } from './data/recents';
@@ -175,10 +174,7 @@ export function CalculatorWorkspace({ requestedMode = 'damage', onModeChange, ma
   const [, setAliasVersion] = useState(0);
   const [profileVersion, setProfileVersion] = useState(0);
   const [language, setLanguage] = useState<UiLanguage>(() => (localStorage.getItem('epic7.damageDesk.language.v1') === 'en' ? 'en' : 'cn'));
-  const [assetsState, setAssetsState] = useState<AssetsUpdateState>(() => ({
-    status: 'idle',
-    localDate: loadAssetsMarker().date,
-  }));
+  const [swapping, setSwapping] = useState(false);
   const [recentHeroes, setRecentHeroes] = useState<Record<Side, string[]>>(() => ({
     attacker: loadRecentHeroes('attacker'),
     defender: loadRecentHeroes('defender'),
@@ -404,6 +400,9 @@ export function CalculatorWorkspace({ requestedMode = 'damage', onModeChange, ma
     [attacker, defender, defenderId],
   );
 
+  const ravi = useMemo(() => attackerId === 'azure_blood_ravi'
+    ? new DamageEngine(attackerId, artifactId, mergedValues) : null,
+    [attackerId, artifactId, mergedValues]);
   const rows = useMemo<DamageRow[]>(() => {
     try {
       return new DamageEngine(attackerId, artifactId, mergedValues).updateDamages();
@@ -469,6 +468,10 @@ export function CalculatorWorkspace({ requestedMode = 'damage', onModeChange, ma
   const updateSide = (side: Side, key: string, value: number | boolean) => {
     const updatedPreset = typeof value === 'number' ? queueBuildStatSave(side, key, value) : null;
     if (side === 'attacker') setAttacker((prev) => {
+      // Keep the other granted buffs when one of the automatic chips is edited.
+      if (ravi && prev.azureRaviTurnStart && key in ravi.turnStartBuffs) {
+        prev = { ...prev, ...ravi.turnStartBuffs, azureRaviTurnStart: false };
+      }
       const statePatch: Partial<ProfileValues> = {};
       if (key === 'attackUp') {
         // The game treats normal and great attack up as one exclusive buff.
@@ -652,21 +655,26 @@ export function CalculatorWorkspace({ requestedMode = 'damage', onModeChange, ma
             {language.toUpperCase()} <ChevronDown size={16} />
           </button>
           <button
-            className={`asset-update-button ${assetsState.status}`}
+            type="button" className="asset-update-button"
+            disabled={swapping || !profilesReady || attackerId === defenderId || attackerProfileHeroId !== attackerId || defenderProfileHeroId !== defenderId}
+            title={language === 'en' ? 'Swap attacker and defender' : '对调攻防角色'}
+            aria-label={language === 'en' ? 'Swap attacker and defender' : '对调攻防角色'}
             onClick={async () => {
-              setAssetsState((state) => ({ ...state, status: 'checking', message: '检查中' }));
-              const checked = await checkAssetsUpdate();
-              if (checked.status !== 'available') {
-                setAssetsState(checked);
-                return;
-              }
-              setAssetsState({ ...checked, status: 'importing', message: '导入中' });
-              setAssetsState(await importLatestAssets());
+              setSwapping(true);
+              try {
+                // Switching IDs cancels debounced profile saves. Flush each side first.
+                await saveProfile('attacker', attackerId, { ...attacker, artifactId });
+                await saveProfile('defender', defenderId, defender);
+                setAttackerId(defenderId);
+                setDefenderId(attackerId);
+                setRecentHeroes({
+                  attacker: rememberHero('attacker', defenderId),
+                  defender: rememberHero('defender', attackerId),
+                });
+              } finally { setSwapping(false); }
             }}
-            title={assetUpdateTitle(assetsState)}
-            aria-label="导入最新 assets 数据"
           >
-            <RefreshCw size={18} />
+            <ArrowLeftRight size={18} />
           </button>
         </div>
       </header>
@@ -688,7 +696,8 @@ export function CalculatorWorkspace({ requestedMode = 'damage', onModeChange, ma
               heroId={attackerId}
               artifactId={artifactId}
               attackerLibraryArtifact={attackerLibraryArtifact}
-              values={mergedValues}
+              values={ravi ? { ...mergedValues, ...ravi.turnStartBuffs } : mergedValues}
+              raviSummary={ravi?.turnStartSummary}
               title="攻击对象"
               tone="attack"
               profileName={attackerProfileName}
@@ -821,7 +830,7 @@ export function CalculatorWorkspace({ requestedMode = 'damage', onModeChange, ma
         <StateModal
           heroId={attackerId}
           hasAdditionalDamage={attackerHasAdditionalDamage}
-          values={attacker}
+          values={ravi ? { ...attacker, ...ravi.turnStartBuffs } : attacker}
           onClose={() => setMoreOpen(false)}
           onChange={(key, value) => updateSide('attacker', key, value)}
         />
@@ -974,6 +983,7 @@ export function CalculatorWorkspace({ requestedMode = 'damage', onModeChange, ma
 }
 
 function CombatPanel(props: {
+  raviSummary?: string;
   side: Side;
   heroId: string;
   artifactId?: string;
@@ -1008,7 +1018,11 @@ function CombatPanel(props: {
     : numberFields[props.side];
   const panelDefense = Number(props.values.targetDefense ?? 1000);
   const openingBonus = openingDefenseBonus(Number(props.values.targetAttack ?? 0), panelDefense);
-      const commonAttackerBuffs = [
+  const commonAttackerBuffs = [
+    ...(props.heroId === 'azure_blood_ravi' ? [
+      ['azureRaviCritChance', '暴击率提升', 'buffs/critical-chance-buff.webp'] as const,
+      extraAttackerBuffs[0],
+    ] : []),
     ...mainAttackerBuffs,
     ...(props.hasAdditionalDamage ? [['pursuitSet', '追击套', 'sets/pursuit-set.png'] as const] : []),
   ];
@@ -1132,6 +1146,7 @@ function CombatPanel(props: {
 
       {props.side === 'defender' && hero.equalizesAttackDefense && <p className="opening-stat-note">开局防御 {(panelDefense + openingBonus).toLocaleString()}（固定增加 {openingBonus.toLocaleString()}），防御提升和破甲只影响面板防御。</p>}
 
+      {props.raviSummary && <small>{props.raviSummary}</small>}
       {specialFields.length > 0 && <h3 className="section-label">角色特性</h3>}
 
       {props.side === 'attacker' && specialFields.some(isLinkedTargetField) && (
@@ -2004,14 +2019,6 @@ function HeroPickerRow({ id, hero, onSelect }: { id: string; hero: typeof Heroes
 function recentRank(id: string, recentHeroes: string[]) {
   const index = recentHeroes.indexOf(id);
   return index === -1 ? 999 : index;
-}
-
-function assetUpdateTitle(state: AssetsUpdateState) {
-  const parts = ['导入最新 assets 数据'];
-  if (state.localDate) parts.push(`本地：${state.localDate}`);
-  if (state.remoteDate) parts.push(`最新：${state.remoteDate}`);
-  if (state.message) parts.push(state.message);
-  return parts.join('\n');
 }
 
 function ocrStateText(state: 'idle' | 'reading' | 'done' | 'error', count: number, applied: boolean) {

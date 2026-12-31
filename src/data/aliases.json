@@ -1,5 +1,6 @@
 {
   "heroes": {
+    "azure_blood_ravi": ["演武萝菲", "演舞萝菲", "水萝菲", "冰萝菲", "水斧", "Azure Blood Dancer Ravi", "Azure Blood Ravi"],
     "psyche": ["赛姬", "賽姬", "以太"],
     "nil": ["倪尔", "倪爾", "毒奶", "毒王"],
     "bunny_girl_maid_cecilia": ["兔女郎女仆赛西莉亚", "女仆龙", "木女仆", "木暗龙"],
@@ -1311,6 +1312,7 @@
     ]
   },
   "artifacts": {
+    "cold_blood_that_swallowed_the_sun": ["吞噬太阳的冷血", "吞噬太陽的冷血"],
     "dreamless_sleep": ["无梦之眠", "无梦之痕", "無夢之眠"],
     "covert_service": ["隐秘服务"],
     "a_symbol_of_unity": [

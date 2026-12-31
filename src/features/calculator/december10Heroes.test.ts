@@ -91,7 +91,7 @@ describe('December 10 heroes and Aether', () => {
     expect(Artifacts.dreamless_sleep.exclusive).toBe('soul_weaver');
     expect(new DamageEngine('nil', 'dreamless_sleep', values).getDamage(Heroes.nil.skills.s3)).toEqual(new DamageEngine('nil', 'noProc', values).getDamage(Heroes.nil.skills.s3));
     const heroes = await generated<LibraryHero[]>('heroes');
-    expect(newestFirst(heroes).slice(0, 2).map(h => h.code)).toEqual(['nil', 'psyche']);
+    expect(newestFirst(heroes).filter(h => ['nil', 'psyche'].includes(h.code)).map(h => h.code)).toEqual(['nil', 'psyche']);
     expect(heroes.find(h => h.code === 'psyche')).toMatchObject({ attribute: 'aether', baseStats: { atk: 794, hp: 7332, def: 767, spd: 95 } });
     for (const code of ['ruiza', 'holiday-yufine']) {
       const ee = heroes.find(h => h.code === code)!.exclusives[0];
@@ -99,7 +99,7 @@ describe('December 10 heroes and Aether', () => {
       expect(ee.skillOptions).toHaveLength(3);
     }
     const artifacts = await generated<LibraryArtifact[]>('artifacts');
-    expect(newestFirst(artifacts)[0]).toMatchObject({ code: 'dreamless-sleep', name: '无梦之眠', stats: { atk: 117, hp: 988 } });
+    expect(artifacts.find(a => a.code === 'dreamless-sleep')).toMatchObject({ code: 'dreamless-sleep', name: '无梦之眠', stats: { atk: 117, hp: 988 } });
   });
 
   it('applies the supplied Psyche panel once, with Immunity + Health + Health and Elbris', async () => {

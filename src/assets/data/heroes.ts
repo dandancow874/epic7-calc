@@ -20,6 +20,26 @@ function chaosSectAxeInjuryMultiplier(inputValues: DamageFormData) {
 }
 
 export const Heroes: Record<string, Hero> = {
+  azure_blood_ravi: new Hero({
+    element: HeroElement.ice, class: HeroClass.thief,
+    gameID: 'c5019', baseAttack: 1228, baseHP: 6266, baseDefense: 473,
+    heroSpecific: ['casterMaxHP', 'casterCurrentHPPercent', 'azureRaviTurnStart', 'targetIsHero'],
+    skills: {
+      // https://www.reddit.com/r/EpicSeven/comments/1yxq0dd/datamine_20261230/
+      s1: new Skill({
+        id: 's1', isSingle: () => true, soulburn: true,
+        rate: (sb: boolean) => sb ? 1.2 : 0.8, pow: () => 1,
+        mult: (_sb: boolean, v: DamageFormData) => 1 + v.casterNumberOfBuffs * 0.06,
+        enhance: [0.05, 0.05, 0.05, 0.05, 0.1],
+      }),
+      s3: new Skill({
+        id: 's3', isSingle: () => true, rate: () => 1.7, pow: () => 1,
+        enhance: [0.05, 0.05, 0, 0.05, 0.15],
+        ignoreDamageReduction: (v: DamageFormData) => v.targetIsHero,
+        ignoreDamageTransfer: (v: DamageFormData) => v.targetIsHero,
+      }),
+    },
+  }),
   psyche: new Hero({
     element: HeroElement.aether, class: HeroClass.knight,
     gameID: 'c2188', baseAttack: 794, baseHP: 7332, baseDefense: 767,

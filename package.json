@@ -1,7 +1,7 @@
 {
   "name": "epic7-calc",
   "private": true,
-  "version": "0.1.28",
+  "version": "0.1.29",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5174 --strictPort",
@@ -12,7 +12,6 @@
     "test:desktop-layout": "node scripts/test-desktop-layout.mjs",
     "test:native-zoom": "node scripts/test-native-zoom-layout.mjs",
     "library:build": "node scripts/build-library-data.mjs",
-    "assets:update": "node scripts/update-assets.mjs",
     "tauri": "tauri"
   },
   "devDependencies": {
@@ -22,7 +21,6 @@
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.2",
-    "adm-zip": "^0.5.17",
     "playwright": "^1.61.0",
     "typescript": "~6.0.2",
     "vite": "^8.0.12",

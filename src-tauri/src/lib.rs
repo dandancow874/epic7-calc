@@ -110,7 +110,16 @@ fn rebuild_library_data() -> Result<String, String> {
 
 #[tauri::command]
 fn start_portable_update(download_url: String, version: String) -> Result<(), String> {
-  if !download_url.starts_with("https://github.com/dandancow874/epic7-calc/releases/download/") || !download_url.ends_with(".zip") {
+  let repo = include_str!("../../gitee-repository.txt").trim();
+  let mut roots = vec![String::from("https://github.com/dandancow874/epic7-calc")];
+  if !repo.is_empty() {
+    roots.push(format!("https://gitee.com/{repo}"));
+  }
+  let file = format!("Epic7.Damage.Calc.Portable_v{version}.zip");
+  if !roots.iter().any(|root| {
+    download_url == format!("{root}/releases/download/v{version}/{file}") ||
+    download_url == format!("{root}/releases/download/{version}/{file}")
+  }) {
     return Err("invalid update download URL".to_string());
   }
   if !version.chars().all(|character| character.is_ascii_alphanumeric() || character == '.' || character == '-' || character == '_') {

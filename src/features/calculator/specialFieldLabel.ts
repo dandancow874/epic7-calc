@@ -3,6 +3,11 @@ export function calculatorSpecialFieldLabel(
   field: string,
   value: unknown,
 ): string | undefined {
+  if (heroId === 'azure_blood_ravi') {
+    if (field === 'azureRaviTurnStart') return '自动套用 S2 强化';
+    if (field === 'casterCurrentHPPercent') return '扣血前当前生命（%）';
+    if (field === 'targetIsHero') return '目标为英雄（S3 无视减伤和分摊）';
+  }
   if (heroId === 'nil' && field === 'nilPassiveStack') return '被动叠层（最多20层）';
   if (heroId === 'nil' && field === 'nilPassiveEnhance') return 'S2强化等级（每层250～350攻击）';
   if (heroId === 'bunny_girl_maid_cecilia' && field === 'casterFightingSpirit') {
